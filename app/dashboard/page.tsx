@@ -96,7 +96,7 @@ export default function DashboardPage() {
 
           {links.length === 0 ? (
             <p className="p-4 text-sm text-gray-500 dark:text-gray-400">
-              Nenhum link criado ainda. Use o botão &quot;Novo Link&quot; na barra lateral.
+              Nenhum link criado ainda. Use o botão &quot;Novo Link&quot; no menu lateral.
             </p>
           ) : (
             <table className="w-full text-sm">

@@ -21,9 +21,10 @@ export default function ClicksChart({ dados }: { dados: CliquesPorDia[] }) {
         <LineChart data={dadosFormatados}>
           <CartesianGrid strokeDasharray="3 3" className="stroke-gray-200 dark:stroke-white/10" />
           <XAxis dataKey="dia" fontSize={12} tickLine={false} axisLine={false} />
-          <YAxis fontSize={12} tickLine={false} axisLine={false} allowDecimals={false} />
+          <YAxis width={32} fontSize={12} tickLine={false} axisLine={false} allowDecimals={false} />
           <Tooltip
             contentStyle={{ borderRadius: 8, fontSize: 12 }}
+            labelStyle={{ color: "#171717" }}
             labelFormatter={(label) => `Dia ${label}`}
           />
           <Line

@@ -42,7 +42,7 @@ export default function QrCodesPage() {
 
       {links.length === 0 ? (
         <p className="text-sm text-gray-500 dark:text-gray-400">
-          Nenhum link criado ainda. Use o botão &quot;Novo Link&quot; na barra lateral.
+          Nenhum link criado ainda. Use o botão &quot;Novo Link&quot; no menu lateral.
         </p>
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">

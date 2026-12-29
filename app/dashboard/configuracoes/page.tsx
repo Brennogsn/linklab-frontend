@@ -21,6 +21,7 @@ export default function ConfiguracoesPage() {
   const [erroSenha, setErroSenha] = useState("");
 
   const [modalExclusaoAberto, setModalExclusaoAberto] = useState(false);
+  const [cienteExclusao, setCienteExclusao] = useState(false);
   const [excluindo, setExcluindo] = useState(false);
   const [erroExclusao, setErroExclusao] = useState("");
 
@@ -63,6 +64,12 @@ export default function ConfiguracoesPage() {
       setErroExclusao(mensagemDeErro(err));
       setExcluindo(false);
     }
+  }
+
+  function fecharModalExclusao() {
+    setModalExclusaoAberto(false);
+    setCienteExclusao(false);
+    setErroExclusao("");
   }
 
   if (!usuario) return null;
@@ -169,9 +176,10 @@ export default function ConfiguracoesPage() {
 
       {/* Conta */}
       <section className="border border-red-200 dark:border-red-500/20 rounded-xl p-5">
-        <h2 className="text-sm font-semibold mb-1 text-red-600 dark:text-red-400">Zona de risco</h2>
+        <h2 className="text-sm font-semibold mb-1 text-red-600 dark:text-red-400">Excluir conta permanentemente</h2>
         <p className="text-xs text-gray-500 dark:text-gray-400 mb-4">
-          Excluir sua conta remove permanentemente todos os seus links e dados.
+          Apaga sua conta, seus links curtos, os QR Codes e todo o histórico de cliques. Os links
+          que você já compartilhou param de funcionar na hora. Não é possível recuperar depois.
         </p>
         <button
           onClick={() => setModalExclusaoAberto(true)}
@@ -184,27 +192,41 @@ export default function ConfiguracoesPage() {
 
       <Modal
         aberto={modalExclusaoAberto}
-        aoFechar={() => setModalExclusaoAberto(false)}
-        titulo="Excluir conta"
+        aoFechar={fecharModalExclusao}
+        titulo="Excluir conta permanentemente"
       >
-        <p className="text-sm text-gray-600 dark:text-gray-300 mb-5">
-          Tem certeza? Essa ação é <strong>permanente</strong> e vai apagar sua conta,
-          todos os seus links e estatísticas. Não é possível desfazer.
+        <p className="text-sm text-gray-600 dark:text-gray-300 mb-3">
+          Você está prestes a excluir a conta <strong className="break-all">{usuario.email}</strong>.
+          Ao confirmar:
         </p>
+        <ul className="list-disc pl-5 mb-4 flex flex-col gap-1 text-sm text-gray-600 dark:text-gray-300">
+          <li>seus links curtos e QR Codes param de funcionar;</li>
+          <li>todas as estatísticas de cliques são apagadas;</li>
+          <li>não será possível desfazer nem recuperar os dados.</li>
+        </ul>
+        <label className="flex items-start gap-3 p-3 mb-5 rounded-lg border border-red-200 dark:border-red-500/30 text-sm cursor-pointer">
+          <input
+            type="checkbox"
+            checked={cienteExclusao}
+            onChange={(e) => setCienteExclusao(e.target.checked)}
+            className="mt-0.5 w-4 h-4 shrink-0 accent-red-600"
+          />
+          Estou ciente e tenho certeza de que quero excluir minha conta permanentemente.
+        </label>
         {erroExclusao && <p className="text-xs text-red-500 mb-3">{erroExclusao}</p>}
         <div className="flex gap-3">
           <button
-            onClick={() => setModalExclusaoAberto(false)}
+            onClick={fecharModalExclusao}
             className="flex-1 border border-gray-200 dark:border-white/10 text-sm py-2 rounded-lg hover:bg-gray-50 dark:hover:bg-white/5 transition"
           >
             Cancelar
           </button>
           <button
             onClick={handleExcluirConta}
-            disabled={excluindo}
-            className="flex-1 bg-red-600 hover:bg-red-700 transition text-white text-sm py-2 rounded-lg flex items-center justify-center gap-2 disabled:opacity-60"
+            disabled={!cienteExclusao || excluindo}
+            className="flex-1 bg-red-600 hover:bg-red-700 transition text-white text-sm py-2 rounded-lg flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed"
           >
-            {excluindo ? <Loader2 className="animate-spin" size={14} /> : "Sim, excluir"}
+            {excluindo ? <Loader2 className="animate-spin" size={14} /> : "Excluir minha conta"}
           </button>
         </div>
       </Modal>
