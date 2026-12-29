@@ -70,9 +70,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               <LogOut size={16} />
             </button>
           </header>
-          <main className="flex-1 p-4 pb-24 md:p-6">{children}</main>
-          {/* No celular, fica sempre ao alcance do polegar */}
-          <BotaoNovoLink className="flex md:hidden fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-20 h-12 px-5 rounded-full shadow-lg shadow-purple-900/40" />
+          <main className="flex-1 p-4 pb-24 md:p-6 md:pb-28">{children}</main>
+          {/* Continua visível quando a pessoa rola a página */}
+          <BotaoNovoLink className="flex fixed right-4 md:right-8 bottom-[calc(1rem+env(safe-area-inset-bottom))] md:bottom-8 z-20 h-12 px-5 rounded-full shadow-lg shadow-purple-900/40" />
         </div>
       </div>
     </DashboardModalProvider>
