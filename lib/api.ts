@@ -35,6 +35,21 @@ export function mensagemDeErro(erro: unknown): string {
     : "Não foi possível conectar ao servidor. Tente novamente em instantes.";
 }
 
+const ERROS_POR_CAMPO: Record<string, string> = {
+  email: "E-mail inválido. Confira se está completo (ex: nome@gmail.com).",
+  nome: "Informe seu nome.",
+  senha: "A senha precisa ter pelo menos 8 caracteres.",
+  nova_senha: "A nova senha precisa ter pelo menos 8 caracteres.",
+  url_original: "URL inválida. Confira o formato (ex: https://exemplo.com).",
+};
+
+/** Traduz a lista de erros do FastAPI, em que `loc` termina com o nome do campo. */
+function explicarErroDeValidacao(erros: unknown): string {
+  const loc = Array.isArray(erros) ? erros[0]?.loc : undefined;
+  const campo = Array.isArray(loc) ? String(loc[loc.length - 1]) : "";
+  return ERROS_POR_CAMPO[campo] ?? "Dados inválidos. Confira os campos e tente novamente.";
+}
+
 type ApiFetchOptions = RequestInit & { auth?: boolean };
 
 export async function apiFetch<T>(path: string, options: ApiFetchOptions = {}): Promise<T> {
@@ -58,7 +73,7 @@ export async function apiFetch<T>(path: string, options: ApiFetchOptions = {}): 
       const data = await response.json();
       // No 422 o FastAPI devolve uma lista de erros de validação, não um texto
       if (typeof data.detail === "string") detail = data.detail;
-      else if (response.status === 422) detail = "Dados inválidos. Confira os campos e tente novamente.";
+      else if (response.status === 422) detail = explicarErroDeValidacao(data.detail);
     } catch {
       // resposta sem corpo JSON
     }
