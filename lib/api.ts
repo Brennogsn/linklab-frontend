@@ -49,6 +49,7 @@ const ERROS_POR_CAMPO: Record<string, string> = {
   nome: "Informe seu nome.",
   senha: "A senha precisa ter pelo menos 8 caracteres.",
   nova_senha: "A nova senha precisa ter pelo menos 8 caracteres.",
+  dominio: "Domínio inválido. Use só o endereço, como link.sualoja.com.br.",
   url_original: "URL inválida. Confira o formato (ex: https://exemplo.com).",
 };
 

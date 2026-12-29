@@ -10,6 +10,7 @@ estatísticas de cliques. Construído com Next.js (App Router) e Tailwind CSS.
 - Edição do destino de um link sem mudar o código curto
 - Criação de links em um modal, com QR Code gerado no navegador
 - Estatísticas por dia, semana e mês
+- Lista de espera para usar domínio próprio (recurso planejado)
 - Configurações de conta (senha, tema, exclusão)
 - Tema claro/escuro
 

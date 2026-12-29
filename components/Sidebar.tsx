@@ -10,6 +10,7 @@ const ITENS_ATIVOS = [
   { label: "Dashboard", icon: LayoutDashboard, href: "/dashboard" },
   { label: "QR Codes", icon: QrCode, href: "/dashboard/qrcodes" },
   { label: "Estatísticas", icon: BarChart3, href: "/dashboard/estatisticas" },
+  { label: "Domínios", icon: Globe, href: "/dashboard/dominios" },
   { label: "Configurações", icon: Settings, href: "/dashboard/configuracoes" },
 ];
 
@@ -79,11 +80,6 @@ export default function Sidebar({ aberta, aoFechar }: SidebarProps) {
             </Link>
           );
         })}
-
-        <div className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 opacity-60 cursor-not-allowed">
-          <Globe size={16} />
-          Domínios (em breve)
-        </div>
       </aside>
     </>
   );
