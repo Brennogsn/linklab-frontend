@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
-import { apiFetch } from "@/lib/api";
+import { useEffect, useState } from "react";
+import { apiFetch, mensagemDeErro } from "@/lib/api";
 import type { EvolucaoResponse } from "@/lib/types";
 import EvolucaoChart from "@/components/EvolucaoChart";
 
@@ -16,25 +16,23 @@ const ABAS: { valor: Periodo; label: string }[] = [
 export default function EstatisticasPage() {
   const [periodo, setPeriodo] = useState<Periodo>("dia");
   const [dados, setDados] = useState<EvolucaoResponse | null>(null);
-  const [loading, setLoading] = useState(true);
   const [erro, setErro] = useState("");
-
-  const carregar = useCallback(async (p: Periodo) => {
-    setLoading(true);
-    setErro("");
-    try {
-      const data = await apiFetch<EvolucaoResponse>(`/estatisticas/evolucao?periodo=${p}`);
-      setDados(data);
-    } catch {
-      setErro("Não foi possível carregar as estatísticas.");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  const loading = !erro && dados?.periodo !== periodo;
 
   useEffect(() => {
-    carregar(periodo);
-  }, [periodo, carregar]);
+    let ativo = true; // ignora respostas de um período que já não está selecionado
+    apiFetch<EvolucaoResponse>(`/estatisticas/evolucao?periodo=${periodo}`)
+      .then((data) => ativo && setDados(data))
+      .catch((err) => ativo && setErro(mensagemDeErro(err)));
+    return () => {
+      ativo = false;
+    };
+  }, [periodo]);
+
+  function selecionar(novoPeriodo: Periodo) {
+    setErro("");
+    setPeriodo(novoPeriodo);
+  }
 
   return (
     <div>
@@ -44,7 +42,7 @@ export default function EstatisticasPage() {
       </p>
 
       <div className="border border-gray-200 dark:border-white/10 rounded-xl p-5">
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
             <p className="text-xs text-gray-500 dark:text-gray-400">Total de cliques</p>
             <p className="text-2xl font-bold">{dados ? dados.total_cliques : "..."}</p>
@@ -54,7 +52,7 @@ export default function EstatisticasPage() {
             {ABAS.map((aba) => (
               <button
                 key={aba.valor}
-                onClick={() => setPeriodo(aba.valor)}
+                onClick={() => selecionar(aba.valor)}
                 className={`px-3 py-1.5 text-xs font-medium rounded-md transition ${
                   periodo === aba.valor
                     ? "bg-purple-600 text-white"
@@ -71,7 +69,7 @@ export default function EstatisticasPage() {
         {loading ? (
           <p className="text-sm text-gray-500 dark:text-gray-400 py-10 text-center">Carregando...</p>
         ) : (
-          dados && <EvolucaoChart pontos={dados.pontos} />
+          !erro && dados && <EvolucaoChart pontos={dados.pontos} />
         )}
       </div>
     </div>

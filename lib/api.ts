@@ -1,5 +1,7 @@
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
+const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000").replace(/\/+$/, "");
 const TOKEN_KEY = "linklab_token";
+
+export const EVENTO_SESSAO_EXPIRADA = "linklab:sessao-expirada";
 
 export function getToken(): string | null {
   if (typeof window === "undefined") return null;
@@ -26,6 +28,13 @@ export class ApiError extends Error {
   }
 }
 
+/** Mensagem amigável para qualquer erro lançado por `apiFetch`. */
+export function mensagemDeErro(erro: unknown): string {
+  return erro instanceof ApiError
+    ? erro.message
+    : "Não foi possível conectar ao servidor. Tente novamente em instantes.";
+}
+
 type ApiFetchOptions = RequestInit & { auth?: boolean };
 
 export async function apiFetch<T>(path: string, options: ApiFetchOptions = {}): Promise<T> {
@@ -47,9 +56,15 @@ export async function apiFetch<T>(path: string, options: ApiFetchOptions = {}): 
     let detail = "Algo deu errado. Tente novamente.";
     try {
       const data = await response.json();
-      detail = data.detail ?? detail;
+      // No 422 o FastAPI devolve uma lista de erros de validação, não um texto
+      if (typeof data.detail === "string") detail = data.detail;
+      else if (response.status === 422) detail = "Dados inválidos. Confira os campos e tente novamente.";
     } catch {
       // resposta sem corpo JSON
+    }
+    if (auth && response.status === 401) {
+      clearToken();
+      window.dispatchEvent(new Event(EVENTO_SESSAO_EXPIRADA));
     }
     throw new ApiError(response.status, detail);
   }

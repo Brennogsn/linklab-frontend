@@ -5,12 +5,12 @@ import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { Loader2, Moon, Sun, Trash2 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
-import { ApiError } from "@/lib/api";
+import { mensagemDeErro } from "@/lib/api";
 import Modal from "@/components/Modal";
 
 export default function ConfiguracoesPage() {
   const { usuario, alterarSenha, excluirConta } = useAuth();
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const router = useRouter();
 
   const [senhaAtual, setSenhaAtual] = useState("");
@@ -22,6 +22,7 @@ export default function ConfiguracoesPage() {
 
   const [modalExclusaoAberto, setModalExclusaoAberto] = useState(false);
   const [excluindo, setExcluindo] = useState(false);
+  const [erroExclusao, setErroExclusao] = useState("");
 
   async function handleAlterarSenha(e: React.FormEvent) {
     e.preventDefault();
@@ -33,6 +34,11 @@ export default function ConfiguracoesPage() {
       return;
     }
 
+    if (novaSenha.length < 8) {
+      setErroSenha("A nova senha precisa ter pelo menos 8 caracteres.");
+      return;
+    }
+
     setSalvandoSenha(true);
     try {
       await alterarSenha(senhaAtual, novaSenha);
@@ -41,18 +47,20 @@ export default function ConfiguracoesPage() {
       setNovaSenha("");
       setConfirmarNovaSenha("");
     } catch (err) {
-      setErroSenha(err instanceof ApiError ? err.message : "Não foi possível alterar a senha.");
+      setErroSenha(mensagemDeErro(err));
     } finally {
       setSalvandoSenha(false);
     }
   }
 
   async function handleExcluirConta() {
+    setErroExclusao("");
     setExcluindo(true);
     try {
       await excluirConta();
       router.push("/");
-    } catch {
+    } catch (err) {
+      setErroExclusao(mensagemDeErro(err));
       setExcluindo(false);
     }
   }
@@ -89,7 +97,7 @@ export default function ConfiguracoesPage() {
           <button
             onClick={() => setTheme("light")}
             className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-sm border transition ${
-              theme === "light"
+              resolvedTheme === "light"
                 ? "border-purple-500 bg-purple-50 dark:bg-purple-600/10 text-purple-600"
                 : "border-gray-200 dark:border-white/10 text-gray-500 dark:text-gray-400"
             }`}
@@ -100,7 +108,7 @@ export default function ConfiguracoesPage() {
           <button
             onClick={() => setTheme("dark")}
             className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-sm border transition ${
-              theme === "dark"
+              resolvedTheme === "dark"
                 ? "border-purple-500 bg-purple-50 dark:bg-purple-600/10 text-purple-600 dark:text-purple-300"
                 : "border-gray-200 dark:border-white/10 text-gray-500 dark:text-gray-400"
             }`}
@@ -183,6 +191,7 @@ export default function ConfiguracoesPage() {
           Tem certeza? Essa ação é <strong>permanente</strong> e vai apagar sua conta,
           todos os seus links e estatísticas. Não é possível desfazer.
         </p>
+        {erroExclusao && <p className="text-xs text-red-500 mb-3">{erroExclusao}</p>}
         <div className="flex gap-3">
           <button
             onClick={() => setModalExclusaoAberto(false)}

@@ -7,7 +7,9 @@ estatísticas de cliques. Construído com Next.js (App Router) e Tailwind CSS.
 
 - Landing page com formulário de encurtar link
 - Dashboard com lista de links e contagem de cliques
-- Página de criar link com geração de QR Code
+- Criação de links em um modal, com QR Code gerado no navegador
+- Estatísticas por dia, semana e mês
+- Configurações de conta (senha, tema, exclusão)
 - Tema claro/escuro
 
 Consome a API do repositório [`encurtador-api`](../encurtador-api), que precisa
@@ -59,19 +61,25 @@ Abra [http://localhost:3000](http://localhost:3000).
 | `npm run start` | Roda o build de produção            |
 | `npm run lint`  | Roda o linter (ESLint)              |
 
+## Publicando na Vercel (grátis)
+
+1. Publique primeiro o backend (veja o README do `encurtador-api`).
+2. Importe este repositório em [vercel.com/new](https://vercel.com/new).
+3. Em **Settings → Environment Variables**, defina `NEXT_PUBLIC_API_URL` com a URL
+   do backend. Sem ela, o build falha de propósito.
+4. Faça um **Redeploy**: variáveis `NEXT_PUBLIC_*` só entram em um build novo.
+
+O backend já libera domínios `linklab-frontend*.vercel.app`. Para outro domínio,
+configure `CORS_ORIGINS` nele.
+
 ## Estrutura do projeto
+
+```
 app/
-page.tsx              # Landing page
-layout.tsx            # Layout raiz (fontes, tema)
-dashboard/
-page.tsx            # Dashboard principal
-criar/page.tsx       # Página de criar link (QR Code)
-layout.tsx           # Layout do dashboard (sidebar, navbar)
-components/
-Navbar.tsx
-Sidebar.tsx
-ShortenForm.tsx        # Formulário de encurtar link (usado na landing)
-ThemeProvider.tsx
-ThemeToggle.tsx
-DashboardPreview.tsx
-public/                  # Ícones e assets estáticos
+  page.tsx            # Landing page
+  entrar/             # Login e cadastro
+  dashboard/          # Resumo, QR Codes, estatísticas e configurações
+components/           # Componentes de interface e gráficos
+contexts/             # Sessão do usuário e modal de novo link
+lib/                  # Cliente da API e tipos
+```

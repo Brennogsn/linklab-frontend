@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Link2, LayoutDashboard, QrCode, BarChart3, Globe, Settings, Link as LinkIcon, Plus } from "lucide-react";
+import { Link2, LayoutDashboard, QrCode, BarChart3, Globe, Settings, Plus } from "lucide-react";
 import { useDashboardModal } from "@/contexts/DashboardModalContext";
 
 const ITENS_ATIVOS = [
@@ -17,15 +17,15 @@ export default function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="w-56 shrink-0 border-r border-gray-200 dark:border-white/10 flex flex-col p-4 gap-1">
-      <div className="flex items-center gap-2 font-semibold text-lg px-2 py-3 mb-2">
+    <aside className="md:w-56 shrink-0 border-b md:border-b-0 md:border-r border-gray-200 dark:border-white/10 flex flex-row md:flex-col items-center md:items-stretch p-2 md:p-4 gap-1 overflow-x-auto">
+      <div className="hidden md:flex items-center gap-2 font-semibold text-lg px-2 py-3 mb-2">
         <Link2 className="text-purple-500" size={20} />
         LinkLab
       </div>
 
       <button
         onClick={abrirModal}
-        className="flex items-center justify-center gap-2 bg-purple-600 hover:bg-purple-700 transition text-white text-sm font-medium px-3 py-2 rounded-lg mb-3"
+        className="flex items-center justify-center gap-2 bg-purple-600 hover:bg-purple-700 transition text-white text-sm font-medium px-3 py-2 rounded-lg md:mb-3 shrink-0"
       >
         <Plus size={16} />
         Novo Link
@@ -37,7 +37,7 @@ export default function Sidebar() {
           <Link
             key={href}
             href={href}
-            className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition ${
+            className={`shrink-0 flex items-center gap-2 md:gap-3 px-3 py-2 rounded-lg text-sm transition ${
               ativo
                 ? "bg-purple-600/10 text-purple-600 dark:bg-purple-600/20 dark:text-purple-300 font-medium"
                 : "text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5"
@@ -49,17 +49,9 @@ export default function Sidebar() {
         );
       })}
 
-      <Link
-        href="/dashboard"
-        className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5 transition"
-      >
-        <LinkIcon size={16} />
-        Meus Links
-      </Link>
-
-      <div className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 opacity-60 cursor-not-allowed">
+      <div className="hidden md:flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 opacity-60 cursor-not-allowed">
         <Globe size={16} />
-        Domínios
+        Domínios (em breve)
       </div>
     </aside>
   );

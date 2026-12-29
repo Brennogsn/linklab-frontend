@@ -9,7 +9,7 @@ export default function Home() {
 
       <main className="flex flex-col items-center text-center px-6 pt-20 pb-16">
         <span className="text-xs bg-white/5 border border-white/10 text-gray-300 px-3 py-1 rounded-full mb-6">
-          Novo · Domínio personalizado disponível!
+          Projeto open source · 100% gratuito
         </span>
 
         <h1 className="text-4xl md:text-6xl font-bold leading-tight max-w-3xl">

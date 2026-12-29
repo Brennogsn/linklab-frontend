@@ -4,14 +4,13 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Copy, Loader2, Check } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
-import { apiFetch, ApiError, urlCurta } from "@/lib/api";
-
-const CHAVE_LINK_PENDENTE = "linklab_link_pendente";
+import { apiFetch, ApiError, mensagemDeErro, urlCurta } from "@/lib/api";
+import { guardarLinkPendente } from "@/lib/linkPendente";
 
 const FEATURES = [
   "Links ilimitados",
   "QR Code",
-  "Estatísticas em tempo real",
+  "Estatísticas de cliques",
   "100% gratuito",
 ];
 
@@ -35,7 +34,7 @@ export default function ShortenForm() {
     if (carregando) return;
 
     if (!usuario) {
-      sessionStorage.setItem(CHAVE_LINK_PENDENTE, url);
+      guardarLinkPendente(url);
       router.push("/entrar");
       return;
     }
@@ -52,7 +51,7 @@ export default function ShortenForm() {
       setErro(
         err instanceof ApiError && err.status === 422
           ? "URL inválida. Confira se digitou corretamente (ex: https://exemplo.com)."
-          : "Algo deu errado. Tente novamente."
+          : mensagemDeErro(err)
       );
     } finally {
       setLoading(false);
@@ -78,7 +77,7 @@ export default function ShortenForm() {
           value={url}
           onChange={(e) => setUrl(e.target.value)}
           placeholder="Cole sua URL aqui..."
-          className="flex-1 px-5 py-4 text-gray-900 outline-none"
+          className="flex-1 min-w-0 px-5 py-4 text-gray-900 outline-none"
         />
         <button
           type="submit"

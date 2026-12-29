@@ -4,9 +4,11 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Link2, Loader2 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
-import { apiFetch, ApiError } from "@/lib/api";
+import { apiFetch, mensagemDeErro } from "@/lib/api";
+import { retirarLinkPendente } from "@/lib/linkPendente";
 
-const CHAVE_LINK_PENDENTE = "linklab_link_pendente";
+const CLASSE_INPUT =
+  "w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 outline-none focus:border-purple-500 transition";
 
 type Aba = "entrar" | "criar-conta";
 
@@ -27,9 +29,8 @@ export default function EntrarPage() {
   const [confirmarSenha, setConfirmarSenha] = useState("");
 
   async function finalizarAutenticacao() {
-    const urlPendente = sessionStorage.getItem(CHAVE_LINK_PENDENTE);
+    const urlPendente = retirarLinkPendente();
     if (urlPendente) {
-      sessionStorage.removeItem(CHAVE_LINK_PENDENTE);
       try {
         await apiFetch("/shorten", {
           method: "POST",
@@ -55,7 +56,7 @@ export default function EntrarPage() {
       await logar(emailLogin, senhaLogin);
       await finalizarAutenticacao();
     } catch (err) {
-      setErro(err instanceof ApiError ? err.message : "Não foi possível entrar.");
+      setErro(mensagemDeErro(err));
     } finally {
       setLoading(false);
     }
@@ -79,7 +80,7 @@ export default function EntrarPage() {
       await registrar(nome, emailCadastro, senhaCadastro);
       await finalizarAutenticacao();
     } catch (err) {
-      setErro(err instanceof ApiError ? err.message : "Não foi possível criar a conta.");
+      setErro(mensagemDeErro(err));
     } finally {
       setLoading(false);
     }
@@ -118,23 +119,27 @@ export default function EntrarPage() {
           {aba === "entrar" ? (
             <form onSubmit={handleLogin} className="flex flex-col gap-4">
               <div>
-                <label className="text-xs text-gray-400 mb-1 block">E-mail</label>
+                <label htmlFor="emailLogin" className="text-xs text-gray-400 mb-1 block">E-mail</label>
                 <input
+                  id="emailLogin"
+                  autoComplete="email"
                   type="email"
                   required
                   value={emailLogin}
                   onChange={(e) => setEmailLogin(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 outline-none focus:border-purple-500 transition"
+                  className={CLASSE_INPUT}
                 />
               </div>
               <div>
-                <label className="text-xs text-gray-400 mb-1 block">Senha</label>
+                <label htmlFor="senhaLogin" className="text-xs text-gray-400 mb-1 block">Senha</label>
                 <input
+                  id="senhaLogin"
+                  autoComplete="current-password"
                   type="password"
                   required
                   value={senhaLogin}
                   onChange={(e) => setSenhaLogin(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 outline-none focus:border-purple-500 transition"
+                  className={CLASSE_INPUT}
                 />
               </div>
               <button
@@ -148,43 +153,51 @@ export default function EntrarPage() {
           ) : (
             <form onSubmit={handleCadastro} className="flex flex-col gap-4">
               <div>
-                <label className="text-xs text-gray-400 mb-1 block">Nome</label>
+                <label htmlFor="nome" className="text-xs text-gray-400 mb-1 block">Nome</label>
                 <input
+                  id="nome"
+                  autoComplete="name"
                   type="text"
                   required
                   value={nome}
                   onChange={(e) => setNome(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 outline-none focus:border-purple-500 transition"
+                  className={CLASSE_INPUT}
                 />
               </div>
               <div>
-                <label className="text-xs text-gray-400 mb-1 block">E-mail</label>
+                <label htmlFor="emailCadastro" className="text-xs text-gray-400 mb-1 block">E-mail</label>
                 <input
+                  id="emailCadastro"
+                  autoComplete="email"
                   type="email"
                   required
                   value={emailCadastro}
                   onChange={(e) => setEmailCadastro(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 outline-none focus:border-purple-500 transition"
+                  className={CLASSE_INPUT}
                 />
               </div>
               <div>
-                <label className="text-xs text-gray-400 mb-1 block">Senha</label>
+                <label htmlFor="senhaCadastro" className="text-xs text-gray-400 mb-1 block">Senha</label>
                 <input
+                  id="senhaCadastro"
+                  autoComplete="new-password"
                   type="password"
                   required
                   value={senhaCadastro}
                   onChange={(e) => setSenhaCadastro(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 outline-none focus:border-purple-500 transition"
+                  className={CLASSE_INPUT}
                 />
               </div>
               <div>
-                <label className="text-xs text-gray-400 mb-1 block">Confirmar senha</label>
+                <label htmlFor="confirmarSenha" className="text-xs text-gray-400 mb-1 block">Confirmar senha</label>
                 <input
+                  id="confirmarSenha"
+                  autoComplete="new-password"
                   type="password"
                   required
                   value={confirmarSenha}
                   onChange={(e) => setConfirmarSenha(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 outline-none focus:border-purple-500 transition"
+                  className={CLASSE_INPUT}
                 />
               </div>
               <button

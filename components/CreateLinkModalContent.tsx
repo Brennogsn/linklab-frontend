@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Copy, Download, Loader2, Link2 } from "lucide-react";
-import { apiFetch, ApiError, urlCurta } from "@/lib/api";
+import { Copy, Loader2, Link2 } from "lucide-react";
+import { apiFetch, ApiError, mensagemDeErro, urlCurta } from "@/lib/api";
+import { BotaoBaixarQrCode, QrCodeImagem } from "@/components/QrCode";
 
 type Resultado = { codigo_curto: string; url_original: string };
 
@@ -30,7 +31,7 @@ export default function CreateLinkModalContent({ onCriado }: { onCriado: () => v
       setErro(
         err instanceof ApiError && err.status === 422
           ? "URL inválida. Confira o formato (ex: https://exemplo.com)."
-          : "Algo deu errado. Tente novamente."
+          : mensagemDeErro(err)
       );
     } finally {
       setLoading(false);
@@ -45,9 +46,6 @@ export default function CreateLinkModalContent({ onCriado }: { onCriado: () => v
   }
 
   const linkCurto = resultado ? urlCurta(resultado.codigo_curto) : "";
-  const qrCodeUrl = resultado
-    ? `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(linkCurto)}`
-    : "";
 
   return (
     <div>
@@ -98,21 +96,13 @@ export default function CreateLinkModalContent({ onCriado }: { onCriado: () => v
           </div>
 
           <div className="flex flex-col items-center gap-2 shrink-0">
-            <img
-              src={qrCodeUrl}
-              alt="QR Code do link curto"
-              className="rounded-lg border border-gray-200 dark:border-white/10 bg-white p-2"
-              width={120}
-              height={120}
-            />
-            <a
-              href={qrCodeUrl}
-              download={`qrcode-${resultado.codigo_curto}.png`}
+            <QrCodeImagem codigo={resultado.codigo_curto} tamanho={120} />
+            <BotaoBaixarQrCode
+              codigo={resultado.codigo_curto}
               className="flex items-center gap-1 text-xs text-gray-600 dark:text-gray-400 hover:text-purple-600 dark:hover:text-purple-300 transition"
             >
-              <Download size={12} />
               Baixar PNG
-            </a>
+            </BotaoBaixarQrCode>
           </div>
         </div>
       )}

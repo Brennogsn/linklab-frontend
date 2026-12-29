@@ -1,42 +1,37 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link2, MousePointerClick, CalendarClock, TrendingUp, Copy } from "lucide-react";
-import { apiFetch, urlCurta } from "@/lib/api";
+import { apiFetch, mensagemDeErro, urlCurta } from "@/lib/api";
 import type { DashboardResumo, LinkData } from "@/lib/types";
 import StatCard from "@/components/StatCard";
 import ClicksChart from "@/components/ClicksChart";
 import DeviceDonutChart from "@/components/DeviceDonutChart";
 import TopLinksRanking from "@/components/TopLinksRanking";
-import Modal from "@/components/Modal";
-import CreateLinkModalContent from "@/components/CreateLinkModalContent";
 import { useDashboardModal } from "@/contexts/DashboardModalContext";
 
 export default function DashboardPage() {
-  const { modalAberto, fecharModal } = useDashboardModal();
+  const { versaoLinks } = useDashboardModal();
   const [resumo, setResumo] = useState<DashboardResumo | null>(null);
   const [links, setLinks] = useState<LinkData[]>([]);
-  const [loading, setLoading] = useState(true);
   const [erro, setErro] = useState("");
 
-  const carregarDados = useCallback(async () => {
-    try {
-      const [resumoData, linksData] = await Promise.all([
-        apiFetch<DashboardResumo>("/dashboard/resumo"),
-        apiFetch<LinkData[]>("/links"),
-      ]);
-      setResumo(resumoData);
-      setLinks(linksData);
-    } catch {
-      setErro("Não foi possível carregar os dados. O backend está rodando?");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
   useEffect(() => {
-    carregarDados();
-  }, [carregarDados]);
+    async function carregar() {
+      try {
+        const [resumoData, linksData] = await Promise.all([
+          apiFetch<DashboardResumo>("/dashboard/resumo"),
+          apiFetch<LinkData[]>("/links"),
+        ]);
+        setResumo(resumoData);
+        setLinks(linksData);
+        setErro("");
+      } catch (err) {
+        setErro(mensagemDeErro(err));
+      }
+    }
+    carregar();
+  }, [versaoLinks]);
 
   function copiar(codigo: string) {
     navigator.clipboard.writeText(urlCurta(codigo));
@@ -46,7 +41,7 @@ export default function DashboardPage() {
     return <p className="text-sm text-red-500">{erro}</p>;
   }
 
-  if (loading || !resumo) {
+  if (!resumo) {
     return <p className="text-sm text-gray-500 dark:text-gray-400">Carregando...</p>;
   }
 
@@ -94,7 +89,7 @@ export default function DashboardPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <div className="lg:col-span-2 border border-gray-200 dark:border-white/10 rounded-xl overflow-hidden">
+        <div className="lg:col-span-2 border border-gray-200 dark:border-white/10 rounded-xl overflow-x-auto">
           <div className="px-4 py-3 border-b border-gray-200 dark:border-white/10">
             <h2 className="text-sm font-semibold">Meus Links</h2>
           </div>
@@ -118,7 +113,7 @@ export default function DashboardPage() {
                   <tr key={link.codigo_curto} className="border-b border-gray-100 dark:border-white/5 last:border-0">
                     <td className="px-4 py-3">
                       <p className="font-medium text-purple-600 dark:text-purple-300">/{link.codigo_curto}</p>
-                      <p className="text-xs text-gray-500 dark:text-gray-400 truncate max-w-xs">{link.url_original}</p>
+                      <p className="text-xs text-gray-500 dark:text-gray-400 truncate max-w-[10rem] sm:max-w-xs">{link.url_original}</p>
                     </td>
                     <td className="px-4 py-3">{link.total_clicks}</td>
                     <td className="px-4 py-3 text-gray-500 dark:text-gray-400">
@@ -142,10 +137,6 @@ export default function DashboardPage() {
 
         <TopLinksRanking links={resumo.top_links} />
       </div>
-
-      <Modal aberto={modalAberto} aoFechar={fecharModal} titulo="Criar novo link">
-        <CreateLinkModalContent onCriado={carregarDados} />
-      </Modal>
     </div>
   );
 }

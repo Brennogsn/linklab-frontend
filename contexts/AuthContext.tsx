@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
-import { apiFetch, getToken, setToken, clearToken } from "@/lib/api";
+import { apiFetch, getToken, setToken, clearToken, EVENTO_SESSAO_EXPIRADA } from "@/lib/api";
 
 type Usuario = { id: number; nome: string; email: string; criado_em: string };
 
@@ -32,12 +32,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const dados = await apiFetch<Usuario>("/auth/me");
         setUsuario(dados);
       } catch {
-        clearToken();
+        // Token inválido já é descartado pelo apiFetch; em falha de rede, mantém a sessão
       } finally {
         setCarregando(false);
       }
     }
     carregarUsuario();
+
+    const encerrarSessao = () => setUsuario(null);
+    window.addEventListener(EVENTO_SESSAO_EXPIRADA, encerrarSessao);
+    return () => window.removeEventListener(EVENTO_SESSAO_EXPIRADA, encerrarSessao);
   }, []);
 
   async function logar(email: string, senha: string) {

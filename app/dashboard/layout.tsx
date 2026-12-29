@@ -28,9 +28,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   return (
     <DashboardModalProvider>
-      <div className="min-h-screen flex bg-white dark:bg-[#0a0a12] text-gray-900 dark:text-white transition-colors">
+      <div className="min-h-screen flex flex-col md:flex-row bg-white dark:bg-[#0a0a12] text-gray-900 dark:text-white transition-colors">
         <Sidebar />
-        <div className="flex-1 flex flex-col">
+        <div className="flex-1 min-w-0 flex flex-col">
           <header className="flex items-center gap-3 px-6 py-4 border-b border-gray-200 dark:border-white/10">
             <span className="text-sm text-gray-500 dark:text-gray-400 mr-auto">
               Olá, {usuario.nome.split(" ")[0]}
@@ -47,7 +47,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               <LogOut size={16} />
             </button>
           </header>
-          <main className="flex-1 p-6">{children}</main>
+          <main className="flex-1 p-4 md:p-6">{children}</main>
         </div>
       </div>
     </DashboardModalProvider>

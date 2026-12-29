@@ -1,17 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Download, Maximize2 } from "lucide-react";
-import { apiFetch, urlCurta } from "@/lib/api";
+import { Maximize2 } from "lucide-react";
+import { apiFetch, mensagemDeErro, urlCurta } from "@/lib/api";
 import type { LinkData } from "@/lib/types";
 import Modal from "@/components/Modal";
-
-function qrCodeUrlDe(codigo: string, tamanho: number) {
-  const link = urlCurta(codigo);
-  return `https://api.qrserver.com/v1/create-qr-code/?size=${tamanho}x${tamanho}&data=${encodeURIComponent(link)}`;
-}
+import { BotaoBaixarQrCode, QrCodeImagem } from "@/components/QrCode";
+import { useDashboardModal } from "@/contexts/DashboardModalContext";
 
 export default function QrCodesPage() {
+  const { versaoLinks } = useDashboardModal();
   const [links, setLinks] = useState<LinkData[]>([]);
   const [loading, setLoading] = useState(true);
   const [erro, setErro] = useState("");
@@ -22,14 +20,15 @@ export default function QrCodesPage() {
       try {
         const data = await apiFetch<LinkData[]>("/links");
         setLinks(data);
-      } catch {
-        setErro("Não foi possível carregar os links. O backend está rodando?");
+        setErro("");
+      } catch (err) {
+        setErro(mensagemDeErro(err));
       } finally {
         setLoading(false);
       }
     }
     carregar();
-  }, []);
+  }, [versaoLinks]);
 
   if (erro) return <p className="text-sm text-red-500">{erro}</p>;
   if (loading) return <p className="text-sm text-gray-500 dark:text-gray-400">Carregando...</p>;
@@ -52,13 +51,7 @@ export default function QrCodesPage() {
               key={link.codigo_curto}
               className="border border-gray-200 dark:border-white/10 rounded-xl p-4 flex flex-col items-center gap-3"
             >
-              <img
-                src={qrCodeUrlDe(link.codigo_curto, 140)}
-                alt={`QR Code para /${link.codigo_curto}`}
-                className="rounded-lg border border-gray-200 dark:border-white/10 bg-white p-2"
-                width={110}
-                height={110}
-              />
+              <QrCodeImagem codigo={link.codigo_curto} tamanho={110} />
 
               <div className="text-center w-full">
                 <p className="text-sm font-medium text-purple-600 dark:text-purple-300 truncate">
@@ -77,14 +70,12 @@ export default function QrCodesPage() {
                   <Maximize2 size={12} />
                   Ver
                 </button>
-                  <a
-                  href={qrCodeUrlDe(link.codigo_curto, 400)}
-                  download={`qrcode-${link.codigo_curto}.png`}
+                <BotaoBaixarQrCode
+                  codigo={link.codigo_curto}
                   className="flex-1 flex items-center justify-center gap-1 text-xs bg-purple-600 hover:bg-purple-700 transition text-white rounded-lg py-1.5"
                 >
-                  <Download size={12} />
                   Baixar
-                </a>
+                </BotaoBaixarQrCode>
               </div>
             </div>
           ))}
@@ -98,24 +89,16 @@ export default function QrCodesPage() {
       >
         {linkSelecionado && (
           <div className="flex flex-col items-center gap-4">
-            <img
-              src={qrCodeUrlDe(linkSelecionado.codigo_curto, 260)}
-              alt={`QR Code para /${linkSelecionado.codigo_curto}`}
-              className="rounded-lg border border-gray-200 dark:border-white/10 bg-white p-3"
-              width={260}
-              height={260}
-            />
-            <p className="text-sm text-purple-600 dark:text-purple-300 font-medium">
+            <QrCodeImagem codigo={linkSelecionado.codigo_curto} tamanho={240} />
+            <p className="text-sm text-purple-600 dark:text-purple-300 font-medium break-all text-center">
               {urlCurta(linkSelecionado.codigo_curto)}
             </p>
-            <a
-              href={qrCodeUrlDe(linkSelecionado.codigo_curto, 400)}
-              download={`qrcode-${linkSelecionado.codigo_curto}.png`}
+            <BotaoBaixarQrCode
+              codigo={linkSelecionado.codigo_curto}
               className="flex items-center gap-2 text-sm bg-purple-600 hover:bg-purple-700 transition text-white rounded-lg px-4 py-2"
             >
-              <Download size={14} />
               Baixar PNG
-            </a>
+            </BotaoBaixarQrCode>
           </div>
         )}
       </Modal>
