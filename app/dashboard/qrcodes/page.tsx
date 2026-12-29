@@ -2,10 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { Maximize2 } from "lucide-react";
-import { apiFetch, mensagemDeErro, urlCurta } from "@/lib/api";
+import { apiFetch, mensagemDeErro, textoCurto } from "@/lib/api";
 import type { LinkData } from "@/lib/types";
 import Modal from "@/components/Modal";
 import { BotaoBaixarQrCode, QrCodeImagem } from "@/components/QrCode";
+import BotaoNovoLink from "@/components/BotaoNovoLink";
 import { useDashboardModal } from "@/contexts/DashboardModalContext";
 
 export default function QrCodesPage() {
@@ -41,9 +42,12 @@ export default function QrCodesPage() {
       </p>
 
       {links.length === 0 ? (
-        <p className="text-sm text-gray-500 dark:text-gray-400">
-          Nenhum link criado ainda. Use o botão &quot;Novo Link&quot; no menu lateral.
-        </p>
+        <div className="p-8 flex flex-col items-center gap-3 text-center">
+          <p className="text-sm text-gray-500 dark:text-gray-400">
+            Você ainda não tem links. Que tal encurtar o primeiro?
+          </p>
+          <BotaoNovoLink className="flex px-4 py-2.5 rounded-lg" />
+        </div>
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
           {links.map((link) => (
@@ -91,7 +95,7 @@ export default function QrCodesPage() {
           <div className="flex flex-col items-center gap-4">
             <QrCodeImagem codigo={linkSelecionado.codigo_curto} tamanho={240} />
             <p className="text-sm text-purple-600 dark:text-purple-300 font-medium break-all text-center">
-              {urlCurta(linkSelecionado.codigo_curto)}
+              {textoCurto(linkSelecionado.codigo_curto)}
             </p>
             <BotaoBaixarQrCode
               codigo={linkSelecionado.codigo_curto}

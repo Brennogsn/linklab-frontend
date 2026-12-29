@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { LogOut, Loader2, Menu } from "lucide-react";
+import BotaoNovoLink from "@/components/BotaoNovoLink";
 import Sidebar from "@/components/Sidebar";
 import ThemeToggle from "@/components/ThemeToggle";
 import { useAuth } from "@/contexts/AuthContext";
@@ -42,9 +43,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             >
               <Menu size={18} />
             </button>
-            <span className="text-sm text-gray-500 dark:text-gray-400 mr-auto">
+            <span className="text-sm text-gray-500 dark:text-gray-400 mr-auto min-w-0 truncate">
               Olá, {usuario.nome.split(" ")[0]}
             </span>
+            <BotaoNovoLink className="flex h-9 px-3 rounded-lg shrink-0" />
             <ThemeToggle />
             <button
               onClick={() => {
@@ -57,7 +59,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               <LogOut size={16} />
             </button>
           </header>
-          <main className="flex-1 p-4 md:p-6">{children}</main>
+          <main className="flex-1 p-4 pb-24 md:p-6">{children}</main>
+          {/* No celular, fica sempre ao alcance do polegar */}
+          <BotaoNovoLink className="flex md:hidden fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-20 h-12 px-5 rounded-full shadow-lg shadow-purple-900/40" />
         </div>
       </div>
     </DashboardModalProvider>

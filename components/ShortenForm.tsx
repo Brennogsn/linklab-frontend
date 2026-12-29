@@ -4,7 +4,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Copy, Loader2, Check } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
-import { apiFetch, ApiError, mensagemDeErro, urlCurta } from "@/lib/api";
+import { apiFetch, ApiError, mensagemDeErro, textoCurto, urlCurta } from "@/lib/api";
+import { completarUrl } from "@/lib/url";
 import { guardarLinkPendente } from "@/lib/linkPendente";
 
 const FEATURES = [
@@ -34,7 +35,7 @@ export default function ShortenForm() {
     if (carregando) return;
 
     if (!usuario) {
-      guardarLinkPendente(url);
+      guardarLinkPendente(completarUrl(url));
       router.push("/entrar");
       return;
     }
@@ -43,7 +44,7 @@ export default function ShortenForm() {
     try {
       const data = await apiFetch<Resultado>("/shorten", {
         method: "POST",
-        body: JSON.stringify({ url_original: url }),
+        body: JSON.stringify({ url_original: completarUrl(url) }),
       });
       setResultado(data);
       setUrl("");
@@ -72,7 +73,10 @@ export default function ShortenForm() {
         className="mt-10 w-full max-w-xl flex bg-white rounded-xl overflow-hidden shadow-lg"
       >
         <input
-          type="url"
+          type="text"
+          inputMode="url"
+          autoCapitalize="none"
+          autoCorrect="off"
           required
           value={url}
           onChange={(e) => setUrl(e.target.value)}
@@ -95,7 +99,7 @@ export default function ShortenForm() {
           <div className="text-left overflow-hidden">
             <p className="text-xs text-gray-400">Seu link curto:</p>
             <p className="text-purple-300 font-medium truncate">
-              {urlCurta(resultado.codigo_curto)}
+              {textoCurto(resultado.codigo_curto)}
             </p>
           </div>
           <button

@@ -1,4 +1,6 @@
 const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000").replace(/\/+$/, "");
+// Endereço curto que aponta para a mesma API; sem ele, os links usam o endereço dela.
+const SHORT_URL = (process.env.NEXT_PUBLIC_SHORT_URL || API_URL).replace(/\/+$/, "");
 const TOKEN_KEY = "linklab_token";
 
 export const EVENTO_SESSAO_EXPIRADA = "linklab:sessao-expirada";
@@ -17,7 +19,12 @@ export function clearToken() {
 }
 
 export function urlCurta(codigo: string) {
-  return `${API_URL}/${codigo}`;
+  return `${SHORT_URL}/${codigo}`;
+}
+
+/** Versão para exibir na tela, sem o https://. */
+export function textoCurto(codigo: string) {
+  return urlCurta(codigo).replace(/^https?:\/\//, "");
 }
 
 export class ApiError extends Error {

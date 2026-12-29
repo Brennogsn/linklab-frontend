@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { Copy, Loader2, Link2 } from "lucide-react";
-import { apiFetch, ApiError, mensagemDeErro, urlCurta } from "@/lib/api";
+import { apiFetch, ApiError, mensagemDeErro, textoCurto, urlCurta } from "@/lib/api";
+import { completarUrl } from "@/lib/url";
 import { BotaoBaixarQrCode, QrCodeImagem } from "@/components/QrCode";
 
 type Resultado = { codigo_curto: string; url_original: string };
@@ -23,7 +24,7 @@ export default function CreateLinkModalContent({ onCriado }: { onCriado: () => v
     try {
       const data = await apiFetch<Resultado>("/shorten", {
         method: "POST",
-        body: JSON.stringify({ url_original: url }),
+        body: JSON.stringify({ url_original: completarUrl(url) }),
       });
       setResultado(data);
       onCriado();
@@ -45,19 +46,22 @@ export default function CreateLinkModalContent({ onCriado }: { onCriado: () => v
     setTimeout(() => setCopiado(false), 2000);
   }
 
-  const linkCurto = resultado ? urlCurta(resultado.codigo_curto) : "";
+  const linkCurto = resultado ? textoCurto(resultado.codigo_curto) : "";
 
   return (
     <div>
       <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 mb-2">
         <input
-          type="url"
+          type="text"
+          inputMode="url"
+          autoCapitalize="none"
+          autoCorrect="off"
           required
           autoFocus
           value={url}
           onChange={(e) => setUrl(e.target.value)}
           placeholder="Cole sua URL aqui..."
-          className="flex-1 px-4 py-2.5 rounded-lg border border-gray-200 dark:border-white/10 bg-transparent outline-none focus:border-purple-500 transition text-sm"
+          className="flex-1 px-4 py-2.5 rounded-lg border border-gray-200 dark:border-white/10 bg-transparent outline-none focus:border-purple-500 transition text-base sm:text-sm"
         />
         <button
           type="submit"

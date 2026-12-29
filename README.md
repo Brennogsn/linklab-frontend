@@ -67,6 +67,7 @@ Abra [http://localhost:3000](http://localhost:3000).
 2. Importe este repositório em [vercel.com/new](https://vercel.com/new).
 3. Em **Settings → Environment Variables**, defina `NEXT_PUBLIC_API_URL` com a URL
    do backend. Sem ela, o build falha de propósito.
+   Se o backend tiver um domínio mais curto, defina também `NEXT_PUBLIC_SHORT_URL`.
 4. Faça um **Redeploy**: variáveis `NEXT_PUBLIC_*` só entram em um build novo.
 
 O backend já libera domínios `linklab-frontend*.vercel.app`. Para outro domínio,

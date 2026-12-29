@@ -8,6 +8,7 @@ import StatCard from "@/components/StatCard";
 import ClicksChart from "@/components/ClicksChart";
 import DeviceDonutChart from "@/components/DeviceDonutChart";
 import TopLinksRanking from "@/components/TopLinksRanking";
+import BotaoNovoLink from "@/components/BotaoNovoLink";
 import { useDashboardModal } from "@/contexts/DashboardModalContext";
 
 export default function DashboardPage() {
@@ -95,9 +96,12 @@ export default function DashboardPage() {
           </div>
 
           {links.length === 0 ? (
-            <p className="p-4 text-sm text-gray-500 dark:text-gray-400">
-              Nenhum link criado ainda. Use o botão &quot;Novo Link&quot; no menu lateral.
-            </p>
+            <div className="p-8 flex flex-col items-center gap-3 text-center">
+              <p className="text-sm text-gray-500 dark:text-gray-400">
+                Você ainda não tem links. Que tal encurtar o primeiro?
+              </p>
+              <BotaoNovoLink className="flex px-4 py-2.5 rounded-lg" />
+            </div>
           ) : (
             <table className="w-full text-sm">
               <thead>

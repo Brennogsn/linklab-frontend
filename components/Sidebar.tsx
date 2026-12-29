@@ -3,8 +3,8 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Link2, LayoutDashboard, QrCode, BarChart3, Globe, Settings, Plus, X } from "lucide-react";
-import { useDashboardModal } from "@/contexts/DashboardModalContext";
+import { Link2, LayoutDashboard, QrCode, BarChart3, Globe, Settings, X } from "lucide-react";
+import BotaoNovoLink from "@/components/BotaoNovoLink";
 
 const ITENS_ATIVOS = [
   { label: "Dashboard", icon: LayoutDashboard, href: "/dashboard" },
@@ -20,7 +20,6 @@ type SidebarProps = {
 };
 
 export default function Sidebar({ aberta, aoFechar }: SidebarProps) {
-  const { abrirModal } = useDashboardModal();
   const pathname = usePathname();
 
   useEffect(() => {
@@ -57,16 +56,10 @@ export default function Sidebar({ aberta, aoFechar }: SidebarProps) {
           </button>
         </div>
 
-        <button
-          onClick={() => {
-            aoFechar();
-            abrirModal();
-          }}
-          className="flex items-center justify-center gap-2 bg-purple-600 hover:bg-purple-700 transition text-white text-sm font-medium px-3 py-2.5 md:py-2 rounded-lg mb-3"
-        >
-          <Plus size={16} />
-          Novo Link
-        </button>
+        <BotaoNovoLink
+          aoClicar={aoFechar}
+          className="flex px-3 py-2.5 md:py-2 rounded-lg mb-3"
+        />
 
         {ITENS_ATIVOS.map(({ label, icon: Icon, href }) => {
           const ativo = pathname === href;
