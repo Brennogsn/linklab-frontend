@@ -23,7 +23,7 @@ const DUVIDAS = [
   },
   {
     pergunta: "Já dá para assinar?",
-    resposta: "Ainda não. O recurso está planejado, e a lista mostra se vale a pena lançar.",
+    resposta: "Ainda não. O valor é uma demonstração e ninguém é cobrado. A lista mostra se vale a pena lançar.",
   },
 ];
 

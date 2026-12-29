@@ -3,7 +3,7 @@ import { Check } from "lucide-react";
 const PLANOS = [
   {
     nome: "Grátis",
-    preco: "R$ 0",
+    preco: "US$ 0",
     descricao: "Para usar no dia a dia",
     endereco: "lklab.vercel.app/aB3xY",
     itens: ["Links ilimitados", "QR Code de cada link", "Estatísticas de cliques", "Trocar o destino quando quiser"],
@@ -11,7 +11,7 @@ const PLANOS = [
   },
   {
     nome: "Domínio próprio",
-    preco: "R$ 7,99",
+    preco: "US$ 20",
     descricao: "Para quem quer a marca no link",
     endereco: "link.sualoja.com.br/promo",
     itens: ["Tudo do plano grátis", "Links com o seu domínio", "Final do link à sua escolha", "QR Code com o seu endereço"],
@@ -45,7 +45,7 @@ export default function PlanosDominio() {
           </div>
           <p className="mt-3 text-3xl font-bold">{plano.preco}</p>
           <p className="text-xs text-gray-500 dark:text-gray-400">
-            {plano.destaque ? "preço previsto" : "sem prazo para acabar"}
+            {plano.destaque ? "valor de demonstração" : "sem prazo para acabar"}
           </p>
           <p className="mt-3 text-sm text-gray-600 dark:text-gray-300">{plano.descricao}</p>
           <p className="mt-3 rounded-lg px-3 py-2 text-sm font-medium break-all bg-white dark:bg-black/30 border border-gray-200 dark:border-white/10 text-purple-700 dark:text-purple-300">
