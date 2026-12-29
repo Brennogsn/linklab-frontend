@@ -1,11 +1,21 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { SITE_DESCRICAO, SITE_TITULO, SITE_URL } from "@/lib/site";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { AuthProvider } from "@/contexts/AuthContext";
 
 export const metadata: Metadata = {
-  title: "LinkLab - Encurte links e acompanhe resultados",
-  description: "Crie links curtos, gere QR Codes e descubra estatísticas detalhadas sobre cada clique.",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITULO,
+  description: SITE_DESCRICAO,
+  openGraph: {
+    title: SITE_TITULO,
+    description: SITE_DESCRICAO,
+    siteName: "LinkLab",
+    locale: "pt_BR",
+    type: "website",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({

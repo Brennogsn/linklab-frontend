@@ -36,6 +36,7 @@ export default function DeviceDonutChart({ dados }: { dados: CliquesPorDispositi
                 innerRadius={45}
                 outerRadius={65}
                 paddingAngle={2}
+                stroke="none"
               >
                 {dadosGrafico.map((item) => (
                   <Cell key={item.nome} fill={item.cor} />
@@ -50,7 +51,7 @@ export default function DeviceDonutChart({ dados }: { dados: CliquesPorDispositi
               <div key={item.nome} className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: item.cor }} />
                 <span className="text-gray-600 dark:text-gray-300">{item.nome}</span>
-                <span className="text-gray-400 dark:text-gray-500 ml-auto">
+                <span className="text-gray-600 dark:text-gray-400 ml-auto">
                   {porcentagem(item.valor)}
                 </span>
               </div>

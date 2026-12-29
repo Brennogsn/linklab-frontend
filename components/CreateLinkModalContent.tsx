@@ -4,16 +4,16 @@ import { useState } from "react";
 import { Copy, Loader2, Link2 } from "lucide-react";
 import { apiFetch, ApiError, mensagemDeErro, textoCurto, urlCurta } from "@/lib/api";
 import { completarUrl } from "@/lib/url";
+import { useCopiar } from "@/lib/useCopiar";
+import type { LinkCriado } from "@/lib/types";
 import { BotaoBaixarQrCode, QrCodeImagem } from "@/components/QrCode";
-
-type Resultado = { codigo_curto: string; url_original: string };
 
 export default function CreateLinkModalContent({ onCriado }: { onCriado: () => void }) {
   const [url, setUrl] = useState("");
   const [loading, setLoading] = useState(false);
   const [erro, setErro] = useState("");
-  const [resultado, setResultado] = useState<Resultado | null>(null);
-  const [copiado, setCopiado] = useState(false);
+  const [resultado, setResultado] = useState<LinkCriado | null>(null);
+  const { copiar, estado } = useCopiar();
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -22,7 +22,7 @@ export default function CreateLinkModalContent({ onCriado }: { onCriado: () => v
     setLoading(true);
 
     try {
-      const data = await apiFetch<Resultado>("/shorten", {
+      const data = await apiFetch<LinkCriado>("/shorten", {
         method: "POST",
         body: JSON.stringify({ url_original: completarUrl(url) }),
       });
@@ -37,13 +37,6 @@ export default function CreateLinkModalContent({ onCriado }: { onCriado: () => v
     } finally {
       setLoading(false);
     }
-  }
-
-  function copiarLink() {
-    if (!resultado) return;
-    navigator.clipboard.writeText(urlCurta(resultado.codigo_curto));
-    setCopiado(true);
-    setTimeout(() => setCopiado(false), 2000);
   }
 
   const linkCurto = resultado ? textoCurto(resultado.codigo_curto) : "";
@@ -90,11 +83,11 @@ export default function CreateLinkModalContent({ onCriado }: { onCriado: () => v
                 {linkCurto}
               </p>
               <button
-                onClick={copiarLink}
+                onClick={() => copiar(urlCurta(resultado.codigo_curto))}
                 className="shrink-0 flex items-center gap-1 text-xs bg-purple-600 hover:bg-purple-700 transition text-white px-3 py-1.5 rounded-md"
               >
                 <Copy size={12} />
-                {copiado ? "Copiado!" : "Copiar"}
+                {estado ? (estado.ok ? "Copiado!" : "Não copiou") : "Copiar"}
               </button>
             </div>
           </div>

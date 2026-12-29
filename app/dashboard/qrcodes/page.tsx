@@ -53,9 +53,9 @@ export default function QrCodesPage() {
           {links.map((link) => (
             <div
               key={link.codigo_curto}
-              className="border border-gray-200 dark:border-white/10 rounded-xl p-4 flex flex-col items-center gap-3"
+              className="border border-gray-200 dark:border-white/10 rounded-xl p-3 sm:p-4 flex flex-col items-center gap-3"
             >
-              <QrCodeImagem codigo={link.codigo_curto} tamanho={110} />
+              <QrCodeImagem codigo={link.codigo_curto} tamanho={100} />
 
               <div className="text-center w-full">
                 <p className="text-sm font-medium text-purple-600 dark:text-purple-300 truncate">
@@ -66,17 +66,17 @@ export default function QrCodesPage() {
                 </p>
               </div>
 
-              <div className="flex items-center gap-2 w-full">
+              <div className="flex flex-col sm:flex-row gap-2 w-full">
                 <button
                   onClick={() => setLinkSelecionado(link)}
-                  className="flex-1 flex items-center justify-center gap-1 text-xs border border-gray-200 dark:border-white/10 hover:bg-gray-50 dark:hover:bg-white/5 transition rounded-lg py-1.5"
+                  className="sm:flex-1 flex items-center justify-center gap-1 text-xs border border-gray-200 dark:border-white/10 hover:bg-gray-50 dark:hover:bg-white/5 transition rounded-lg h-10 shrink-0 sm:shrink"
                 >
                   <Maximize2 size={12} />
                   Ver
                 </button>
                 <BotaoBaixarQrCode
                   codigo={link.codigo_curto}
-                  className="flex-1 flex items-center justify-center gap-1 text-xs bg-purple-600 hover:bg-purple-700 transition text-white rounded-lg py-1.5"
+                  className="sm:flex-1 flex items-center justify-center gap-1 text-xs bg-purple-600 hover:bg-purple-700 transition text-white rounded-lg h-10 shrink-0 sm:shrink"
                 >
                   Baixar
                 </BotaoBaixarQrCode>
@@ -93,7 +93,7 @@ export default function QrCodesPage() {
       >
         {linkSelecionado && (
           <div className="flex flex-col items-center gap-4">
-            <QrCodeImagem codigo={linkSelecionado.codigo_curto} tamanho={240} />
+            <QrCodeImagem codigo={linkSelecionado.codigo_curto} tamanho={200} />
             <p className="text-sm text-purple-600 dark:text-purple-300 font-medium break-all text-center">
               {textoCurto(linkSelecionado.codigo_curto)}
             </p>

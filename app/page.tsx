@@ -1,6 +1,9 @@
+import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import ShortenForm from "@/components/ShortenForm";
 import DashboardPreview from "@/components/DashboardPreview";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (

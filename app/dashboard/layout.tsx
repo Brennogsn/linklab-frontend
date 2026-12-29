@@ -10,16 +10,30 @@ import { useAuth } from "@/contexts/AuthContext";
 import { DashboardModalProvider } from "@/contexts/DashboardModalContext";
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
-  const { usuario, carregando, sair } = useAuth();
+  const { usuario, carregando, semConexao, tentarNovamente, sair } = useAuth();
   const router = useRouter();
   const [menuAberto, setMenuAberto] = useState(false);
   const fecharMenu = useCallback(() => setMenuAberto(false), []);
 
   useEffect(() => {
-    if (!carregando && !usuario) {
+    if (!carregando && !usuario && !semConexao) {
       router.replace("/entrar");
     }
-  }, [carregando, usuario, router]);
+  }, [carregando, usuario, semConexao, router]);
+
+  if (!carregando && semConexao) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center gap-4 px-6 text-center bg-white dark:bg-[#0a0a12] text-gray-900 dark:text-white">
+        <p className="text-sm">Não foi possível conectar ao servidor. Você continua conectado à sua conta.</p>
+        <button
+          onClick={tentarNovamente}
+          className="bg-purple-600 hover:bg-purple-700 transition text-white text-sm font-medium px-5 py-2.5 rounded-lg"
+        >
+          Tentar de novo
+        </button>
+      </div>
+    );
+  }
 
   if (carregando || !usuario) {
     return (
@@ -34,10 +48,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       <div className="min-h-screen flex bg-white dark:bg-[#0a0a12] text-gray-900 dark:text-white transition-colors">
         <Sidebar aberta={menuAberto} aoFechar={fecharMenu} />
         <div className="flex-1 min-w-0 flex flex-col">
-          <header className="flex items-center gap-3 px-4 md:px-6 py-4 border-b border-gray-200 dark:border-white/10">
+          <header className="flex items-center gap-2 sm:gap-3 px-4 md:px-6 py-4 border-b border-gray-200 dark:border-white/10">
             <button
               onClick={() => setMenuAberto(true)}
-              className="md:hidden w-9 h-9 flex items-center justify-center rounded-lg border border-gray-200 dark:border-white/10 hover:bg-gray-100 dark:hover:bg-white/5 transition"
+              className="md:hidden w-9 h-9 shrink-0 flex items-center justify-center rounded-lg border border-gray-200 dark:border-white/10 hover:bg-gray-100 dark:hover:bg-white/5 transition"
               aria-label="Abrir menu"
               aria-expanded={menuAberto}
             >
@@ -49,11 +63,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             <BotaoNovoLink className="flex h-9 px-3 rounded-lg shrink-0" />
             <ThemeToggle />
             <button
-              onClick={() => {
-                sair();
-                router.push("/");
-              }}
-              className="w-9 h-9 flex items-center justify-center rounded-lg border border-gray-200 dark:border-white/10 hover:bg-gray-100 dark:hover:bg-white/5 transition"
+              onClick={sair}
+              className="w-9 h-9 shrink-0 flex items-center justify-center rounded-lg border border-gray-200 dark:border-white/10 hover:bg-gray-100 dark:hover:bg-white/5 transition"
               aria-label="Sair"
             >
               <LogOut size={16} />

@@ -5,6 +5,8 @@ export type LinkData = {
   total_clicks: number;
 };
 
+export type LinkCriado = Pick<LinkData, "codigo_curto" | "url_original">;
+
 export type CliquesPorDia = {
   dia: string;
   cliques: number;

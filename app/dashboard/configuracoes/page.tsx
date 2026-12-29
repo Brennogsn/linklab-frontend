@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { Loader2, Moon, Sun, Trash2 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
@@ -11,7 +10,6 @@ import Modal from "@/components/Modal";
 export default function ConfiguracoesPage() {
   const { usuario, alterarSenha, excluirConta } = useAuth();
   const { resolvedTheme, setTheme } = useTheme();
-  const router = useRouter();
 
   const [senhaAtual, setSenhaAtual] = useState("");
   const [novaSenha, setNovaSenha] = useState("");
@@ -59,7 +57,6 @@ export default function ConfiguracoesPage() {
     setExcluindo(true);
     try {
       await excluirConta();
-      router.push("/");
     } catch (err) {
       setErroExclusao(mensagemDeErro(err));
       setExcluindo(false);
@@ -87,12 +84,12 @@ export default function ConfiguracoesPage() {
       <section className="border border-gray-200 dark:border-white/10 rounded-xl p-5">
         <h2 className="text-sm font-semibold mb-4">Perfil</h2>
         <div className="flex items-center gap-4">
-          <div className="w-14 h-14 rounded-full bg-purple-600 text-white flex items-center justify-center text-lg font-semibold">
+          <div className="w-14 h-14 shrink-0 rounded-full bg-purple-600 text-white flex items-center justify-center text-lg font-semibold">
             {usuario.nome.charAt(0).toUpperCase()}
           </div>
-          <div>
-            <p className="font-medium">{usuario.nome}</p>
-            <p className="text-sm text-gray-500 dark:text-gray-400">{usuario.email}</p>
+          <div className="min-w-0">
+            <p className="font-medium break-words">{usuario.nome}</p>
+            <p className="text-sm text-gray-500 dark:text-gray-400 break-all">{usuario.email}</p>
           </div>
         </div>
       </section>

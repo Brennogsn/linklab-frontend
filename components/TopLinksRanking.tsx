@@ -23,7 +23,7 @@ export default function TopLinksRanking({ links }: { links: LinkRanking[] }) {
                 </p>
               </div>
               <span className="text-gray-500 dark:text-gray-400 shrink-0">
-                {link.total_clicks} cliques
+                {link.total_clicks} {link.total_clicks === 1 ? "clique" : "cliques"}
               </span>
             </li>
           ))}

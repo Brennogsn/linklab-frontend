@@ -1,3 +1,5 @@
+import { gravarStorage, lerStorage } from "@/lib/storage";
+
 const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000").replace(/\/+$/, "");
 // Endereço curto que aponta para a mesma API; sem ele, os links usam o endereço dela.
 const SHORT_URL = (process.env.NEXT_PUBLIC_SHORT_URL || API_URL).replace(/\/+$/, "");
@@ -7,15 +9,15 @@ export const EVENTO_SESSAO_EXPIRADA = "linklab:sessao-expirada";
 
 export function getToken(): string | null {
   if (typeof window === "undefined") return null;
-  return localStorage.getItem(TOKEN_KEY);
+  return lerStorage("localStorage", TOKEN_KEY);
 }
 
 export function setToken(token: string) {
-  localStorage.setItem(TOKEN_KEY, token);
+  gravarStorage("localStorage", TOKEN_KEY, token);
 }
 
 export function clearToken() {
-  localStorage.removeItem(TOKEN_KEY);
+  gravarStorage("localStorage", TOKEN_KEY, null);
 }
 
 export function urlCurta(codigo: string) {

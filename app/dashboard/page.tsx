@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Link2, MousePointerClick, CalendarClock, TrendingUp, Copy } from "lucide-react";
-import { apiFetch, mensagemDeErro, urlCurta } from "@/lib/api";
+import { Link2, MousePointerClick, CalendarClock, TrendingUp } from "lucide-react";
+import { apiFetch, mensagemDeErro } from "@/lib/api";
 import type { DashboardResumo, LinkData } from "@/lib/types";
+import ListaDeLinks from "@/components/ListaDeLinks";
 import StatCard from "@/components/StatCard";
 import ClicksChart from "@/components/ClicksChart";
 import DeviceDonutChart from "@/components/DeviceDonutChart";
 import TopLinksRanking from "@/components/TopLinksRanking";
-import BotaoNovoLink from "@/components/BotaoNovoLink";
 import { useDashboardModal } from "@/contexts/DashboardModalContext";
 
 export default function DashboardPage() {
@@ -34,20 +34,14 @@ export default function DashboardPage() {
     carregar();
   }, [versaoLinks]);
 
-  function copiar(codigo: string) {
-    navigator.clipboard.writeText(urlCurta(codigo));
-  }
-
-  if (erro) {
-    return <p className="text-sm text-red-500">{erro}</p>;
-  }
-
   if (!resumo) {
+    if (erro) return <p className="text-sm text-red-500">{erro}</p>;
     return <p className="text-sm text-gray-500 dark:text-gray-400">Carregando...</p>;
   }
 
   return (
     <div>
+      {erro && <p className="mb-4 text-sm text-red-500">{erro}</p>}
       <div className="flex items-center justify-between mb-6">
         <div>
           <h1 className="text-2xl font-bold mb-1">Dashboard</h1>
@@ -78,7 +72,7 @@ export default function DashboardPage() {
         />
         <StatCard
           icon={TrendingUp}
-          label="Taxa de Cliques"
+          label="Cliques de hoje (%)"
           value={`${resumo.taxa_cliques}%`}
           colorClass="bg-green-100 dark:bg-green-600/20 text-green-600 dark:text-green-300"
         />
@@ -90,53 +84,8 @@ export default function DashboardPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <div className="lg:col-span-2 border border-gray-200 dark:border-white/10 rounded-xl overflow-x-auto">
-          <div className="px-4 py-3 border-b border-gray-200 dark:border-white/10">
-            <h2 className="text-sm font-semibold">Meus Links</h2>
-          </div>
-
-          {links.length === 0 ? (
-            <div className="p-8 flex flex-col items-center gap-3 text-center">
-              <p className="text-sm text-gray-500 dark:text-gray-400">
-                Você ainda não tem links. Que tal encurtar o primeiro?
-              </p>
-              <BotaoNovoLink className="flex px-4 py-2.5 rounded-lg" />
-            </div>
-          ) : (
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="text-left text-gray-500 dark:text-gray-400 border-b border-gray-200 dark:border-white/10">
-                  <th className="px-4 py-2 font-medium">Link</th>
-                  <th className="px-4 py-2 font-medium">Cliques</th>
-                  <th className="px-4 py-2 font-medium">Criado em</th>
-                  <th className="px-4 py-2 font-medium"></th>
-                </tr>
-              </thead>
-              <tbody>
-                {links.map((link) => (
-                  <tr key={link.codigo_curto} className="border-b border-gray-100 dark:border-white/5 last:border-0">
-                    <td className="px-4 py-3">
-                      <p className="font-medium text-purple-600 dark:text-purple-300">/{link.codigo_curto}</p>
-                      <p className="text-xs text-gray-500 dark:text-gray-400 truncate max-w-[10rem] sm:max-w-xs">{link.url_original}</p>
-                    </td>
-                    <td className="px-4 py-3">{link.total_clicks}</td>
-                    <td className="px-4 py-3 text-gray-500 dark:text-gray-400">
-                      {new Date(link.criado_em).toLocaleDateString("pt-BR")}
-                    </td>
-                    <td className="px-4 py-3 text-right">
-                      <button
-                        onClick={() => copiar(link.codigo_curto)}
-                        className="text-gray-400 hover:text-purple-600 dark:hover:text-purple-300 transition"
-                        aria-label="Copiar link"
-                      >
-                        <Copy size={14} />
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          )}
+        <div className="lg:col-span-2 min-w-0">
+          <ListaDeLinks links={links} />
         </div>
 
         <TopLinksRanking links={resumo.top_links} />

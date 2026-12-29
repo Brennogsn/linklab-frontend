@@ -5,8 +5,9 @@ estatísticas de cliques. Construído com Next.js (App Router) e Tailwind CSS.
 
 ## O que este projeto faz
 
-- Landing page com formulário de encurtar link
+- Landing page com um link de teste grátis, sem criar conta (vai para a conta depois)
 - Dashboard com lista de links e contagem de cliques
+- Edição do destino de um link sem mudar o código curto
 - Criação de links em um modal, com QR Code gerado no navegador
 - Estatísticas por dia, semana e mês
 - Configurações de conta (senha, tema, exclusão)

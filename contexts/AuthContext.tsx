@@ -1,13 +1,16 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
-import { apiFetch, getToken, setToken, clearToken, EVENTO_SESSAO_EXPIRADA } from "@/lib/api";
+import { apiFetch, getToken, setToken, clearToken, ApiError, EVENTO_SESSAO_EXPIRADA } from "@/lib/api";
 
 type Usuario = { id: number; nome: string; email: string; criado_em: string };
 
 type AuthContextType = {
   usuario: Usuario | null;
   carregando: boolean;
+  /** Há uma sessão salva, mas o servidor não respondeu. */
+  semConexao: boolean;
+  tentarNovamente: () => void;
   logar: (email: string, senha: string) => Promise<void>;
   registrar: (nome: string, email: string, senha: string) => Promise<void>;
   sair: () => void;
@@ -21,18 +24,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [usuario, setUsuario] = useState<Usuario | null>(null);
   const [carregando, setCarregando] = useState(true);
 
+  const [semConexao, setSemConexao] = useState(false);
+  const [tentativa, setTentativa] = useState(0);
+
   useEffect(() => {
     async function carregarUsuario() {
-      const token = getToken();
-      if (!token) {
-        setCarregando(false);
-        return;
-      }
       try {
-        const dados = await apiFetch<Usuario>("/auth/me");
-        setUsuario(dados);
-      } catch {
+        if (getToken()) setUsuario(await apiFetch<Usuario>("/auth/me"));
+        setSemConexao(false);
+      } catch (err) {
         // Token inválido já é descartado pelo apiFetch; em falha de rede, mantém a sessão
+        setSemConexao(!(err instanceof ApiError && err.status === 401));
       } finally {
         setCarregando(false);
       }
@@ -42,7 +44,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const encerrarSessao = () => setUsuario(null);
     window.addEventListener(EVENTO_SESSAO_EXPIRADA, encerrarSessao);
     return () => window.removeEventListener(EVENTO_SESSAO_EXPIRADA, encerrarSessao);
-  }, []);
+  }, [tentativa]);
+
+  function tentarNovamente() {
+    setCarregando(true);
+    setTentativa((n) => n + 1);
+  }
 
   async function logar(email: string, senha: string) {
     const resposta = await apiFetch<{ access_token: string }>("/auth/login", {
@@ -66,7 +73,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   function sair() {
     clearToken();
-    setUsuario(null);
+    // Recarrega de propósito, para não sobrar nada da sessão na memória
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+    window.location.assign("/");
   }
 
   async function alterarSenha(senhaAtual: string, novaSenha: string) {
@@ -83,7 +92,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   return (
     <AuthContext.Provider
-      value={{ usuario, carregando, logar, registrar, sair, alterarSenha, excluirConta }}
+      value={{
+        usuario,
+        carregando,
+        semConexao,
+        tentarNovamente,
+        logar,
+        registrar,
+        sair,
+        alterarSenha,
+        excluirConta,
+      }}
     >
       {children}
     </AuthContext.Provider>

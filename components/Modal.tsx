@@ -24,11 +24,12 @@ export default function Modal({ aberto, aoFechar, titulo, children }: ModalProps
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4"
-      onClick={aoFechar}
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) aoFechar();
+      }}
     >
       <div
-        className="w-full max-w-lg bg-white dark:bg-[#0d0d16] border border-gray-200 dark:border-white/10 rounded-2xl shadow-2xl"
-        onClick={(e) => e.stopPropagation()}
+        className="w-full max-w-lg max-h-[calc(100dvh-2rem)] overflow-y-auto bg-white dark:bg-[#0d0d16] border border-gray-200 dark:border-white/10 rounded-2xl shadow-2xl"
       >
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-white/10">
           <h2 className="text-base font-semibold">{titulo}</h2>
