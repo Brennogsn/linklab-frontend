@@ -46,9 +46,9 @@ export function mensagemDeErro(erro: unknown): string {
 
 const ERROS_POR_CAMPO: Record<string, string> = {
   email: "E-mail inválido. Confira se está completo (ex: nome@gmail.com).",
-  nome: "Informe seu nome.",
-  senha: "A senha precisa ter pelo menos 8 caracteres.",
-  nova_senha: "A nova senha precisa ter pelo menos 8 caracteres.",
+  nome: "Informe um nome com até 100 caracteres.",
+  senha: "A senha precisa ter de 8 a 72 caracteres.",
+  nova_senha: "A nova senha precisa ter de 8 a 72 caracteres.",
   dominio: "Domínio inválido. Use só o endereço, como link.sualoja.com.br.",
   url_original: "URL inválida. Confira o formato (ex: https://exemplo.com).",
 };
