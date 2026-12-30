@@ -3,7 +3,19 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Link2, LayoutDashboard, QrCode, BarChart3, Globe, Settings, UserCog, Users, X } from "lucide-react";
+import {
+  BarChart3,
+  Gauge,
+  Globe,
+  LayoutDashboard,
+  Link as Links,
+  Link2,
+  QrCode,
+  Settings,
+  UserCog,
+  Users,
+  X,
+} from "lucide-react";
 import BotaoNovoLink from "@/components/BotaoNovoLink";
 import { useAuth } from "@/contexts/AuthContext";
 
@@ -17,8 +29,10 @@ const ITENS_ATIVOS = [
 
 // Só aparecem para o administrador; a API também confere
 const ITENS_ADMIN = [
-  { label: "Visitantes", icon: Users, href: "/dashboard/visitantes" },
+  { label: "Visão geral", icon: Gauge, href: "/dashboard/administracao" },
   { label: "Contas", icon: UserCog, href: "/dashboard/contas" },
+  { label: "Visitantes", icon: Users, href: "/dashboard/visitantes" },
+  { label: "Links do site", icon: Links, href: "/dashboard/links" },
 ];
 
 type SidebarProps = {
