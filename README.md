@@ -1,5 +1,7 @@
 # LinkLab — Frontend
 
+**No ar:** https://linklab-frontend.vercel.app
+
 Frontend do **LinkLab**, um encurtador de links com dashboard, QR Code e
 estatísticas de cliques. Construído com Next.js (App Router) e Tailwind CSS.
 
@@ -14,7 +16,7 @@ estatísticas de cliques. Construído com Next.js (App Router) e Tailwind CSS.
 - Configurações de conta (senha, tema, exclusão)
 - Tema claro/escuro
 
-Consome a API do repositório [`encurtador-api`](../encurtador-api), que precisa
+Consome a API do repositório [`encurtador-api`](https://github.com/Brennogsn/encurtador-api), que precisa
 estar rodando à parte.
 
 ## Stack
