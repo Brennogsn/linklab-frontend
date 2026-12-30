@@ -17,6 +17,8 @@ export default function ControleVisitas() {
   async function trocar() {
     setErro("");
     setEnviando(true);
+    // Mantém o texto atual até a API confirmar, senão a tela diria "apagado" antes da hora
+    setEscolha(desativado);
     try {
       if (desativado) {
         voltarAContar();
