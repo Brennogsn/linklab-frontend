@@ -4,14 +4,32 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Link2, Loader2 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
-import { apiFetch, mensagemDeErro } from "@/lib/api";
+import { criarLink, mensagemDeErro } from "@/lib/api";
 import { retirarLinkPendente } from "@/lib/linkPendente";
 import { resgatarLinkTeste } from "@/lib/linkTeste";
 
-const CLASSE_INPUT =
-  "w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 outline-none focus:border-purple-500 transition";
-
 type Aba = "entrar" | "criar-conta";
+
+/** Rótulo e campo obrigatório dos formulários de entrar e criar conta. */
+function Campo({
+  id,
+  rotulo,
+  aoMudar,
+  ...input
+}: React.InputHTMLAttributes<HTMLInputElement> & { id: string; rotulo: string; aoMudar: (valor: string) => void }) {
+  return (
+    <div>
+      <label htmlFor={id} className="text-xs text-gray-400 mb-1 block">{rotulo}</label>
+      <input
+        id={id}
+        required
+        onChange={(e) => aoMudar(e.target.value)}
+        className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 outline-none focus:border-purple-500 transition"
+        {...input}
+      />
+    </div>
+  );
+}
 
 export default function EntrarForm({ abaInicial }: { abaInicial: Aba }) {
   const router = useRouter();
@@ -40,10 +58,7 @@ export default function EntrarForm({ abaInicial }: { abaInicial: Aba }) {
     const urlPendente = retirarLinkPendente();
     if (urlPendente) {
       try {
-        await apiFetch("/shorten", {
-          method: "POST",
-          body: JSON.stringify({ url_original: urlPendente }),
-        });
+        await criarLink(urlPendente);
       } catch {
         // se falhar, o usuário ainda cai no dashboard normalmente
       }
@@ -126,92 +141,26 @@ export default function EntrarForm({ abaInicial }: { abaInicial: Aba }) {
 
           {aba === "entrar" ? (
             <form onSubmit={handleLogin} className="flex flex-col gap-4">
-              <div>
-                <label htmlFor="emailLogin" className="text-xs text-gray-400 mb-1 block">E-mail</label>
-                <input
-                  id="emailLogin"
-                  autoComplete="email"
-                  type="email"
-                  required
-                  value={emailLogin}
-                  onChange={(e) => setEmailLogin(e.target.value)}
-                  className={CLASSE_INPUT}
-                />
-              </div>
-              <div>
-                <label htmlFor="senhaLogin" className="text-xs text-gray-400 mb-1 block">Senha</label>
-                <input
-                  id="senhaLogin"
-                  autoComplete="current-password"
-                  type="password"
-                  required
-                  value={senhaLogin}
-                  onChange={(e) => setSenhaLogin(e.target.value)}
-                  className={CLASSE_INPUT}
-                />
-              </div>
+              <Campo id="emailLogin" rotulo="E-mail" autoComplete="email" type="email" value={emailLogin} aoMudar={setEmailLogin} />
+              <Campo id="senhaLogin" rotulo="Senha" autoComplete="current-password" type="password" value={senhaLogin} aoMudar={setSenhaLogin} />
               <button
                 type="submit"
                 disabled={loading}
-                className="mt-2 bg-purple-600 hover:bg-purple-700 transition rounded-lg py-2 font-medium flex items-center justify-center gap-2 disabled:opacity-60"
+                className="mt-2 btn-roxo rounded-lg py-2 font-medium flex items-center justify-center gap-2 disabled:opacity-60"
               >
                 {loading ? <Loader2 className="animate-spin" size={18} /> : "Entrar"}
               </button>
             </form>
           ) : (
             <form onSubmit={handleCadastro} className="flex flex-col gap-4">
-              <div>
-                <label htmlFor="nome" className="text-xs text-gray-400 mb-1 block">Nome</label>
-                <input
-                  id="nome"
-                  autoComplete="name"
-                  type="text"
-                  required
-                  value={nome}
-                  onChange={(e) => setNome(e.target.value)}
-                  className={CLASSE_INPUT}
-                />
-              </div>
-              <div>
-                <label htmlFor="emailCadastro" className="text-xs text-gray-400 mb-1 block">E-mail</label>
-                <input
-                  id="emailCadastro"
-                  autoComplete="email"
-                  type="email"
-                  required
-                  value={emailCadastro}
-                  onChange={(e) => setEmailCadastro(e.target.value)}
-                  className={CLASSE_INPUT}
-                />
-              </div>
-              <div>
-                <label htmlFor="senhaCadastro" className="text-xs text-gray-400 mb-1 block">Senha</label>
-                <input
-                  id="senhaCadastro"
-                  autoComplete="new-password"
-                  type="password"
-                  required
-                  value={senhaCadastro}
-                  onChange={(e) => setSenhaCadastro(e.target.value)}
-                  className={CLASSE_INPUT}
-                />
-              </div>
-              <div>
-                <label htmlFor="confirmarSenha" className="text-xs text-gray-400 mb-1 block">Confirmar senha</label>
-                <input
-                  id="confirmarSenha"
-                  autoComplete="new-password"
-                  type="password"
-                  required
-                  value={confirmarSenha}
-                  onChange={(e) => setConfirmarSenha(e.target.value)}
-                  className={CLASSE_INPUT}
-                />
-              </div>
+              <Campo id="nome" rotulo="Nome" autoComplete="name" type="text" value={nome} aoMudar={setNome} />
+              <Campo id="emailCadastro" rotulo="E-mail" autoComplete="email" type="email" value={emailCadastro} aoMudar={setEmailCadastro} />
+              <Campo id="senhaCadastro" rotulo="Senha" autoComplete="new-password" type="password" value={senhaCadastro} aoMudar={setSenhaCadastro} />
+              <Campo id="confirmarSenha" rotulo="Confirmar senha" autoComplete="new-password" type="password" value={confirmarSenha} aoMudar={setConfirmarSenha} />
               <button
                 type="submit"
                 disabled={loading}
-                className="mt-2 bg-purple-600 hover:bg-purple-700 transition rounded-lg py-2 font-medium flex items-center justify-center gap-2 disabled:opacity-60"
+                className="mt-2 btn-roxo rounded-lg py-2 font-medium flex items-center justify-center gap-2 disabled:opacity-60"
               >
                 {loading ? <Loader2 className="animate-spin" size={18} /> : "Criar conta"}
               </button>

@@ -6,7 +6,7 @@ import { apiFetch, mensagemDeErro } from "@/lib/api";
 import type { DashboardResumo, LinkData } from "@/lib/types";
 import ListaDeLinks from "@/components/ListaDeLinks";
 import StatCard from "@/components/StatCard";
-import ClicksChart from "@/components/ClicksChart";
+import GraficoCliques from "@/components/GraficoCliques";
 import DeviceDonutChart from "@/components/DeviceDonutChart";
 import TopLinksRanking from "@/components/TopLinksRanking";
 import { useDashboardModal } from "@/contexts/DashboardModalContext";
@@ -79,7 +79,18 @@ export default function DashboardPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
-        <ClicksChart dados={resumo.cliques_por_dia} />
+        <div className="border border-gray-200 dark:border-white/10 rounded-xl p-4">
+          <h2 className="text-sm font-semibold mb-4">Cliques nos últimos 7 dias</h2>
+          <GraficoCliques
+            altura={220}
+            tituloBalao={(label) => `Dia ${label}`}
+            // "2026-01-31" vira "31/01"
+            pontos={resumo.cliques_por_dia.map(({ dia, cliques }) => ({
+              label: dia.slice(5).split("-").reverse().join("/"),
+              cliques,
+            }))}
+          />
+        </div>
         <DeviceDonutChart dados={resumo.cliques_por_dispositivo} />
       </div>
 

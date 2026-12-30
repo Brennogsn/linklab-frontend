@@ -42,7 +42,7 @@ export default function AvisoPrivacidade() {
       </p>
       <button
         onClick={fechar}
-        className="h-10 px-5 rounded-lg bg-purple-600 hover:bg-purple-700 transition font-medium text-white"
+        className="h-10 px-5 rounded-lg btn-roxo font-medium text-white"
       >
         Entendi
       </button>

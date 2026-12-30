@@ -8,7 +8,7 @@ export default function NotFound() {
       <p className="text-sm text-gray-400">O endereço pode ter mudado ou nunca ter existido.</p>
       <Link
         href="/"
-        className="mt-2 bg-purple-600 hover:bg-purple-700 transition font-medium px-6 py-3 rounded-lg"
+        className="mt-2 btn-roxo font-medium px-6 py-3 rounded-lg"
       >
         Ir para o LinkLab
       </Link>

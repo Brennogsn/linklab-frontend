@@ -136,12 +136,12 @@ export default function GerenciarConta({ conta, aoConcluir }: Props) {
             placeholder="Nova senha"
             value={novaSenha}
             onChange={(e) => setNovaSenha(e.target.value)}
-            className="min-w-0 flex-1 px-3 py-2 rounded-lg border border-gray-200 dark:border-white/10 bg-transparent outline-none focus:border-purple-500 transition text-base sm:text-sm"
+            className="min-w-0 flex-1 px-3 py-2 campo text-base sm:text-sm"
           />
           <button
             type="submit"
             disabled={enviando}
-            className="shrink-0 px-4 rounded-lg bg-purple-600 hover:bg-purple-700 transition text-white text-sm font-medium disabled:opacity-60"
+            className="shrink-0 px-4 rounded-lg btn-roxo text-white text-sm font-medium disabled:opacity-60"
           >
             Salvar
           </button>

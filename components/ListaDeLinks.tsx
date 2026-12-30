@@ -5,6 +5,7 @@ import { Check, Copy, Pencil, X } from "lucide-react";
 import { textoCurto, urlCurta } from "@/lib/api";
 import { useCopiar } from "@/lib/useCopiar";
 import type { LinkData } from "@/lib/types";
+import { plural } from "@/lib/plural";
 import BotaoNovoLink from "@/components/BotaoNovoLink";
 import EditarLinkForm from "@/components/EditarLinkForm";
 import Modal from "@/components/Modal";
@@ -44,7 +45,7 @@ export default function ListaDeLinks({ links }: { links: LinkData[] }) {
                 </a>
                 <p className="truncate text-xs text-gray-500 dark:text-gray-400">{link.url_original}</p>
                 <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                  {link.total_clicks} {link.total_clicks === 1 ? "clique" : "cliques"} ·{" "}
+                  {plural(link.total_clicks, "clique", "cliques")} ·{" "}
                   {new Date(link.criado_em).toLocaleDateString("pt-BR")}
                 </p>
               </div>

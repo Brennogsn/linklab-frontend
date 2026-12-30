@@ -1,4 +1,5 @@
 import type { LinkRanking } from "@/lib/types";
+import { plural } from "@/lib/plural";
 
 export default function TopLinksRanking({ links }: { links: LinkRanking[] }) {
   return (
@@ -23,7 +24,7 @@ export default function TopLinksRanking({ links }: { links: LinkRanking[] }) {
                 </p>
               </div>
               <span className="text-gray-500 dark:text-gray-400 shrink-0">
-                {link.total_clicks} {link.total_clicks === 1 ? "clique" : "cliques"}
+                {plural(link.total_clicks, "clique", "cliques")}
               </span>
             </li>
           ))}

@@ -1,3 +1,4 @@
+import type { LinkCriado } from "@/lib/types";
 import { gravarStorage, lerStorage } from "@/lib/storage";
 
 const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000").replace(/\/+$/, "");
@@ -96,4 +97,8 @@ export async function apiFetch<T>(path: string, options: ApiFetchOptions = {}): 
 
   if (response.status === 204) return undefined as T;
   return response.json();
+}
+
+export function criarLink(url: string) {
+  return apiFetch<LinkCriado>("/shorten", { method: "POST", body: JSON.stringify({ url_original: url }) });
 }

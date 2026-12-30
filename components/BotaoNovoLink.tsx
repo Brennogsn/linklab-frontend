@@ -4,7 +4,7 @@ import { Plus } from "lucide-react";
 import { useDashboardModal } from "@/contexts/DashboardModalContext";
 
 const BASE =
-  "items-center justify-center gap-2 bg-purple-600 hover:bg-purple-700 active:scale-95 transition text-white text-sm font-medium";
+  "items-center justify-center gap-2 btn-roxo active:scale-95 text-white text-sm font-medium";
 
 /** Abre o modal de encurtar link. `className` define posição, tamanho e o `display`. */
 export default function BotaoNovoLink({

@@ -5,7 +5,7 @@ import { Link2 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 
 const CLASSE_BOTAO =
-  "bg-purple-600 hover:bg-purple-700 transition text-sm font-medium px-4 py-2 rounded-lg";
+  "btn-roxo text-sm font-medium px-4 py-2 rounded-lg";
 
 export default function Navbar() {
   const { usuario } = useAuth();

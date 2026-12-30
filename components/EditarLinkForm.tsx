@@ -51,13 +51,13 @@ export default function EditarLinkForm({ link, aoSalvar }: { link: LinkData; aoS
         required
         value={url}
         onChange={(e) => setUrl(e.target.value)}
-        className="w-full px-4 py-2.5 rounded-lg border border-gray-200 dark:border-white/10 bg-transparent outline-none focus:border-purple-500 transition text-base sm:text-sm"
+        className="w-full px-4 py-2.5 campo text-base sm:text-sm"
       />
       {erro && <p className="mt-2 text-sm text-red-500">{erro}</p>}
       <button
         type="submit"
         disabled={salvando}
-        className="mt-4 w-full flex items-center justify-center bg-purple-600 hover:bg-purple-700 transition text-white text-sm font-medium py-2.5 rounded-lg disabled:opacity-60"
+        className="mt-4 w-full flex items-center justify-center btn-roxo text-white text-sm font-medium py-2.5 rounded-lg disabled:opacity-60"
       >
         {salvando ? <Loader2 className="animate-spin" size={16} /> : "Salvar alteração"}
       </button>
