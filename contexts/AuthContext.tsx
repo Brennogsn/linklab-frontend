@@ -15,7 +15,7 @@ type AuthContextType = {
   registrar: (nome: string, email: string, senha: string) => Promise<void>;
   sair: () => void;
   alterarSenha: (senhaAtual: string, novaSenha: string) => Promise<void>;
-  excluirConta: () => Promise<void>;
+  excluirConta: (senha: string) => Promise<void>;
 };
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -79,14 +79,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   async function alterarSenha(senhaAtual: string, novaSenha: string) {
-    await apiFetch("/auth/senha", {
+    // As outras sessões caem; o token novo mantém esta
+    const resposta = await apiFetch<{ access_token: string }>("/auth/senha", {
       method: "PUT",
       body: JSON.stringify({ senha_atual: senhaAtual, nova_senha: novaSenha }),
     });
+    setToken(resposta.access_token);
   }
 
-  async function excluirConta() {
-    await apiFetch("/auth/me", { method: "DELETE" });
+  async function excluirConta(senha: string) {
+    await apiFetch("/auth/me", { method: "DELETE", body: JSON.stringify({ senha }) });
     sair();
   }
 

@@ -20,6 +20,7 @@ export default function ConfiguracoesPage() {
 
   const [modalExclusaoAberto, setModalExclusaoAberto] = useState(false);
   const [cienteExclusao, setCienteExclusao] = useState(false);
+  const [senhaExclusao, setSenhaExclusao] = useState("");
   const [excluindo, setExcluindo] = useState(false);
   const [erroExclusao, setErroExclusao] = useState("");
 
@@ -56,7 +57,7 @@ export default function ConfiguracoesPage() {
     setErroExclusao("");
     setExcluindo(true);
     try {
-      await excluirConta();
+      await excluirConta(senhaExclusao);
     } catch (err) {
       setErroExclusao(mensagemDeErro(err));
       setExcluindo(false);
@@ -66,6 +67,7 @@ export default function ConfiguracoesPage() {
   function fecharModalExclusao() {
     setModalExclusaoAberto(false);
     setCienteExclusao(false);
+    setSenhaExclusao("");
     setErroExclusao("");
   }
 
@@ -212,6 +214,16 @@ export default function ConfiguracoesPage() {
           />
           Estou ciente e tenho certeza de que quero excluir minha conta permanentemente.
         </label>
+        <label className="block mb-5">
+          <span className="text-xs text-gray-500 dark:text-gray-400 mb-1 block">Sua senha</span>
+          <input
+            type="password"
+            autoComplete="current-password"
+            value={senhaExclusao}
+            onChange={(e) => setSenhaExclusao(e.target.value)}
+            className="w-full px-3 py-2 rounded-lg border border-gray-200 dark:border-white/10 bg-transparent outline-none focus:border-red-500 transition text-base sm:text-sm"
+          />
+        </label>
         {erroExclusao && <p className="text-xs text-red-500 mb-3">{erroExclusao}</p>}
         <div className="flex gap-3">
           <button
@@ -222,7 +234,7 @@ export default function ConfiguracoesPage() {
           </button>
           <button
             onClick={handleExcluirConta}
-            disabled={!cienteExclusao || excluindo}
+            disabled={!cienteExclusao || !senhaExclusao || excluindo}
             className="flex-1 bg-red-600 hover:bg-red-700 transition text-white text-sm py-2 rounded-lg flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed"
           >
             {excluindo ? <Loader2 className="animate-spin" size={14} /> : "Excluir minha conta"}
