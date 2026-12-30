@@ -76,7 +76,7 @@ export default function QrCodesPage() {
                 </button>
                 <BotaoBaixarQrCode
                   codigo={link.codigo_curto}
-                  className="sm:flex-1 flex items-center justify-center gap-1 text-xs bg-purple-600 hover:bg-purple-700 transition text-white rounded-lg h-10 shrink-0 sm:shrink"
+                  className="sm:flex-1 flex items-center justify-center gap-1 text-xs btn-roxo text-white rounded-lg h-10 shrink-0 sm:shrink"
                 >
                   Baixar
                 </BotaoBaixarQrCode>
@@ -99,7 +99,7 @@ export default function QrCodesPage() {
             </p>
             <BotaoBaixarQrCode
               codigo={linkSelecionado.codigo_curto}
-              className="flex items-center gap-2 text-sm bg-purple-600 hover:bg-purple-700 transition text-white rounded-lg px-4 py-2"
+              className="flex items-center gap-2 text-sm btn-roxo text-white rounded-lg px-4 py-2"
             >
               Baixar PNG
             </BotaoBaixarQrCode>

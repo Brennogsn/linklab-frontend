@@ -17,7 +17,7 @@ export default function ResultadoLink({ codigo, urlOriginal }: { codigo: string;
         <p className="mb-4 text-xs text-gray-500 truncate">{urlOriginal}</p>
         <button
           onClick={() => copiar(urlCurta(codigo))}
-          className="w-full flex items-center justify-center gap-2 text-sm font-medium bg-purple-600 hover:bg-purple-700 transition px-4 py-2.5 rounded-lg"
+          className="w-full flex items-center justify-center gap-2 text-sm font-medium btn-roxo px-4 py-2.5 rounded-lg"
         >
           <Copy size={16} />
           {estado ? (estado.ok ? "Copiado!" : "Não foi possível copiar") : "Copiar link"}

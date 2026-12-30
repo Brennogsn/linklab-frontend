@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Copy, Loader2, Link2 } from "lucide-react";
-import { apiFetch, ApiError, mensagemDeErro, textoCurto, urlCurta } from "@/lib/api";
+import { criarLink, ApiError, mensagemDeErro, textoCurto, urlCurta } from "@/lib/api";
 import { completarUrl } from "@/lib/url";
 import { useCopiar } from "@/lib/useCopiar";
 import type { LinkCriado } from "@/lib/types";
@@ -22,10 +22,7 @@ export default function CreateLinkModalContent({ onCriado }: { onCriado: () => v
     setLoading(true);
 
     try {
-      const data = await apiFetch<LinkCriado>("/shorten", {
-        method: "POST",
-        body: JSON.stringify({ url_original: completarUrl(url) }),
-      });
+      const data = await criarLink(completarUrl(url));
       setResultado(data);
       onCriado();
     } catch (err) {
@@ -54,12 +51,12 @@ export default function CreateLinkModalContent({ onCriado }: { onCriado: () => v
           value={url}
           onChange={(e) => setUrl(e.target.value)}
           placeholder="Cole sua URL aqui..."
-          className="flex-1 px-4 py-2.5 rounded-lg border border-gray-200 dark:border-white/10 bg-transparent outline-none focus:border-purple-500 transition text-base sm:text-sm"
+          className="flex-1 px-4 py-2.5 campo text-base sm:text-sm"
         />
         <button
           type="submit"
           disabled={loading}
-          className="bg-purple-600 hover:bg-purple-700 transition text-white text-sm font-medium px-5 py-2.5 rounded-lg flex items-center justify-center gap-2 disabled:opacity-60"
+          className="btn-roxo text-white text-sm font-medium px-5 py-2.5 rounded-lg flex items-center justify-center gap-2 disabled:opacity-60"
         >
           {loading ? <Loader2 className="animate-spin" size={16} /> : "Encurtar"}
         </button>
@@ -84,7 +81,7 @@ export default function CreateLinkModalContent({ onCriado }: { onCriado: () => v
               </p>
               <button
                 onClick={() => copiar(urlCurta(resultado.codigo_curto))}
-                className="shrink-0 flex items-center gap-1 text-xs bg-purple-600 hover:bg-purple-700 transition text-white px-3 py-1.5 rounded-md"
+                className="shrink-0 flex items-center gap-1 text-xs btn-roxo text-white px-3 py-1.5 rounded-md"
               >
                 <Copy size={12} />
                 {estado ? (estado.ok ? "Copiado!" : "Não copiou") : "Copiar"}

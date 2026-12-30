@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { apiFetch, mensagemDeErro } from "@/lib/api";
 import type { EvolucaoResponse } from "@/lib/types";
-import EvolucaoChart from "@/components/EvolucaoChart";
+import GraficoCliques from "@/components/GraficoCliques";
 
 type Periodo = "dia" | "semana" | "mes";
 
@@ -69,7 +69,7 @@ export default function EstatisticasPage() {
         {loading ? (
           <p className="text-sm text-gray-500 dark:text-gray-400 py-10 text-center">Carregando...</p>
         ) : (
-          !erro && dados && <EvolucaoChart pontos={dados.pontos} />
+          !erro && dados && <GraficoCliques pontos={dados.pontos} altura={260} />
         )}
       </div>
     </div>

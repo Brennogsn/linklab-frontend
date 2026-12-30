@@ -27,7 +27,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         <p className="text-sm">Não foi possível conectar ao servidor. Você continua conectado à sua conta.</p>
         <button
           onClick={tentarNovamente}
-          className="bg-purple-600 hover:bg-purple-700 transition text-white text-sm font-medium px-5 py-2.5 rounded-lg"
+          className="btn-roxo text-white text-sm font-medium px-5 py-2.5 rounded-lg"
         >
           Tentar de novo
         </button>

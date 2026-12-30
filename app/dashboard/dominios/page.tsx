@@ -132,12 +132,12 @@ export default function DominiosPage() {
               value={dominio}
               onChange={(e) => setDominio(e.target.value)}
               placeholder="link.sualoja.com.br"
-              className="min-w-0 flex-1 px-4 py-2.5 rounded-lg border border-gray-200 dark:border-white/10 bg-transparent outline-none focus:border-purple-500 transition text-base sm:text-sm"
+              className="min-w-0 flex-1 px-4 py-2.5 campo text-base sm:text-sm"
             />
             <button
               type="submit"
               disabled={enviando}
-              className="bg-purple-600 hover:bg-purple-700 transition text-white text-sm font-medium px-5 py-2.5 rounded-lg flex items-center justify-center gap-2 disabled:opacity-60"
+              className="btn-roxo text-white text-sm font-medium px-5 py-2.5 rounded-lg flex items-center justify-center gap-2 disabled:opacity-60"
             >
               {enviando ? <Loader2 className="animate-spin" size={16} /> : <BellRing size={16} />}
               Entrar na lista

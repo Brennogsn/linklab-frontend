@@ -46,7 +46,7 @@ export default function ControleVisitas() {
       <button
         onClick={trocar}
         disabled={enviando}
-        className="h-10 px-5 rounded-lg bg-purple-600 hover:bg-purple-700 transition text-sm font-medium disabled:opacity-60"
+        className="h-10 px-5 rounded-lg btn-roxo text-sm font-medium disabled:opacity-60"
       >
         {desativado ? "Permitir de novo" : "Desativar e apagar"}
       </button>

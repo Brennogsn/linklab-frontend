@@ -1,9 +1,13 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Botão principal e campo de texto: o visual repetido no site fica só aqui. */
+@utility btn-roxo {
+  @apply bg-purple-600 hover:bg-purple-700 transition;
+}
+
+@utility campo {
+  @apply rounded-lg border border-gray-200 dark:border-white/10 bg-transparent outline-none focus:border-purple-500 transition;
 }
 
 body {

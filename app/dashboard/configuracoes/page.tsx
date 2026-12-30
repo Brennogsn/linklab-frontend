@@ -7,6 +7,21 @@ import { useAuth } from "@/contexts/AuthContext";
 import { mensagemDeErro } from "@/lib/api";
 import Modal from "@/components/Modal";
 
+function CampoSenha({ rotulo, valor, aoMudar }: { rotulo: string; valor: string; aoMudar: (valor: string) => void }) {
+  return (
+    <label className="block">
+      <span className="text-xs text-gray-500 dark:text-gray-400 mb-1 block">{rotulo}</span>
+      <input
+        type="password"
+        required
+        value={valor}
+        onChange={(e) => aoMudar(e.target.value)}
+        className="w-full px-3 py-2 campo text-sm"
+      />
+    </label>
+  );
+}
+
 export default function ConfiguracoesPage() {
   const { usuario, alterarSenha, excluirConta } = useAuth();
   const { resolvedTheme, setTheme } = useTheme();
@@ -129,36 +144,9 @@ export default function ConfiguracoesPage() {
       <section className="border border-gray-200 dark:border-white/10 rounded-xl p-5">
         <h2 className="text-sm font-semibold mb-4">Segurança</h2>
         <form onSubmit={handleAlterarSenha} className="flex flex-col gap-3">
-          <div>
-            <label className="text-xs text-gray-500 dark:text-gray-400 mb-1 block">Senha atual</label>
-            <input
-              type="password"
-              required
-              value={senhaAtual}
-              onChange={(e) => setSenhaAtual(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-gray-200 dark:border-white/10 bg-transparent outline-none focus:border-purple-500 transition text-sm"
-            />
-          </div>
-          <div>
-            <label className="text-xs text-gray-500 dark:text-gray-400 mb-1 block">Nova senha</label>
-            <input
-              type="password"
-              required
-              value={novaSenha}
-              onChange={(e) => setNovaSenha(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-gray-200 dark:border-white/10 bg-transparent outline-none focus:border-purple-500 transition text-sm"
-            />
-          </div>
-          <div>
-            <label className="text-xs text-gray-500 dark:text-gray-400 mb-1 block">Confirmar nova senha</label>
-            <input
-              type="password"
-              required
-              value={confirmarNovaSenha}
-              onChange={(e) => setConfirmarNovaSenha(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-gray-200 dark:border-white/10 bg-transparent outline-none focus:border-purple-500 transition text-sm"
-            />
-          </div>
+          <CampoSenha rotulo="Senha atual" valor={senhaAtual} aoMudar={setSenhaAtual} />
+          <CampoSenha rotulo="Nova senha" valor={novaSenha} aoMudar={setNovaSenha} />
+          <CampoSenha rotulo="Confirmar nova senha" valor={confirmarNovaSenha} aoMudar={setConfirmarNovaSenha} />
 
           {erroSenha && <p className="text-xs text-red-500">{erroSenha}</p>}
           {mensagemSenha && <p className="text-xs text-green-600 dark:text-green-400">{mensagemSenha}</p>}
@@ -166,7 +154,7 @@ export default function ConfiguracoesPage() {
           <button
             type="submit"
             disabled={salvandoSenha}
-            className="self-start bg-purple-600 hover:bg-purple-700 transition text-white text-sm font-medium px-4 py-2 rounded-lg flex items-center gap-2 disabled:opacity-60"
+            className="self-start btn-roxo text-white text-sm font-medium px-4 py-2 rounded-lg flex items-center gap-2 disabled:opacity-60"
           >
             {salvandoSenha ? <Loader2 className="animate-spin" size={14} /> : "Salvar nova senha"}
           </button>

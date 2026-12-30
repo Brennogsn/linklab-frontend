@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Loader2, Check } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
-import { apiFetch, ApiError, mensagemDeErro } from "@/lib/api";
+import { criarLink, ApiError, mensagemDeErro } from "@/lib/api";
 import { completarUrl } from "@/lib/url";
 import type { LinkCriado } from "@/lib/types";
 import { guardarLinkPendente, retirarLinkPendente } from "@/lib/linkPendente";
@@ -36,10 +36,7 @@ export default function ShortenForm() {
     setLoading(true);
     try {
       if (usuario) {
-        const data = await apiFetch<LinkCriado>("/shorten", {
-          method: "POST",
-          body: JSON.stringify({ url_original: completarUrl(url) }),
-        });
+        const data = await criarLink(completarUrl(url));
         setResultado(data);
       } else {
         setResultado(await criarLinkTeste(completarUrl(url)));
@@ -85,7 +82,7 @@ export default function ShortenForm() {
           <button
             type="submit"
             disabled={loading || carregando}
-            className="bg-purple-600 hover:bg-purple-700 transition text-white font-medium px-6 flex items-center gap-2 disabled:opacity-60"
+            className="btn-roxo text-white font-medium px-6 flex items-center gap-2 disabled:opacity-60"
           >
             {loading ? <Loader2 className="animate-spin" size={18} /> : "Encurtar →"}
           </button>
@@ -111,7 +108,7 @@ export default function ShortenForm() {
           </p>
           <Link
             href="/entrar?conta=nova"
-            className="bg-purple-600 hover:bg-purple-700 transition font-medium px-6 py-3 rounded-lg"
+            className="btn-roxo font-medium px-6 py-3 rounded-lg"
           >
             Criar conta grátis
           </Link>

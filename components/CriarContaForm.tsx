@@ -46,7 +46,7 @@ export default function CriarContaForm({ aoCriar }: { aoCriar: (email: string) =
             spellCheck={false}
             value={valores[nome]}
             onChange={(e) => setValores({ ...valores, [nome]: e.target.value })}
-            className="w-full px-4 py-2.5 rounded-lg border border-gray-200 dark:border-white/10 bg-transparent outline-none focus:border-purple-500 transition text-base sm:text-sm"
+            className="w-full px-4 py-2.5 campo text-base sm:text-sm"
           />
         </div>
       ))}
@@ -57,7 +57,7 @@ export default function CriarContaForm({ aoCriar }: { aoCriar: (email: string) =
       <button
         type="submit"
         disabled={salvando}
-        className="flex items-center justify-center bg-purple-600 hover:bg-purple-700 transition text-white text-sm font-medium py-2.5 rounded-lg disabled:opacity-60"
+        className="flex items-center justify-center btn-roxo text-white text-sm font-medium py-2.5 rounded-lg disabled:opacity-60"
       >
         {salvando ? <Loader2 className="animate-spin" size={16} /> : "Criar conta"}
       </button>
