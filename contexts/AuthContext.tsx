@@ -3,7 +3,7 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 import { apiFetch, getToken, setToken, clearToken, ApiError, EVENTO_SESSAO_EXPIRADA } from "@/lib/api";
 
-type Usuario = { id: number; nome: string; email: string; criado_em: string };
+type Usuario = { id: number; nome: string; email: string; criado_em: string; admin: boolean };
 
 type AuthContextType = {
   usuario: Usuario | null;
