@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Link2, LayoutDashboard, QrCode, BarChart3, Globe, Settings, UserCog, X } from "lucide-react";
+import { Link2, LayoutDashboard, QrCode, BarChart3, Globe, Settings, UserCog, Users, X } from "lucide-react";
 import BotaoNovoLink from "@/components/BotaoNovoLink";
 import { useAuth } from "@/contexts/AuthContext";
 
@@ -16,7 +16,10 @@ const ITENS_ATIVOS = [
 ];
 
 // Só aparecem para o administrador; a API também confere
-const ITENS_ADMIN = [{ label: "Contas", icon: UserCog, href: "/dashboard/contas" }];
+const ITENS_ADMIN = [
+  { label: "Visitantes", icon: Users, href: "/dashboard/visitantes" },
+  { label: "Contas", icon: UserCog, href: "/dashboard/contas" },
+];
 
 type SidebarProps = {
   /** No celular o menu é uma gaveta lateral; no computador fica sempre visível. */

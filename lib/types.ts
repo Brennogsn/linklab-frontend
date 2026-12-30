@@ -39,6 +39,20 @@ export type DashboardResumo = {
 export type PontoEvolucao = { label: string; cliques: number };
 export type EvolucaoResponse = { periodo: string; total_cliques: number; pontos: PontoEvolucao[] };
 
+export type Visita = { criado_em: string; pais: string | null; cidade: string | null };
+export type Aparelho = {
+  id: string;
+  tipo: "desktop" | "mobile" | "tablet";
+  modelo: string | null;
+  sistema: string;
+  navegador: string;
+  primeira_visita: string;
+  ultima_visita: string;
+  total_visitas: number;
+  visitas: Visita[];
+};
+export type Visitantes = { total_aparelhos: number; voltaram: number; aparelhos: Aparelho[] };
+
 export type Conta = {
   id: number;
   nome: string;

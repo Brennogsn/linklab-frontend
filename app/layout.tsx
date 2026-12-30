@@ -3,6 +3,8 @@ import "./globals.css";
 import { SITE_DESCRICAO, SITE_TITULO, SITE_URL } from "@/lib/site";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { AuthProvider } from "@/contexts/AuthContext";
+import AvisoPrivacidade from "@/components/AvisoPrivacidade";
+import ContadorVisitas from "@/components/ContadorVisitas";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -29,6 +31,8 @@ export default function RootLayout({
         <ThemeProvider>
           <AuthProvider>{children}</AuthProvider>
         </ThemeProvider>
+        <AvisoPrivacidade />
+        <ContadorVisitas />
       </body>
     </html>
   );

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import ShortenForm from "@/components/ShortenForm";
 import DashboardPreview from "@/components/DashboardPreview";
@@ -30,6 +31,12 @@ export default function Home() {
         <ShortenForm />
         <DashboardPreview />
       </main>
+
+      <footer className="pb-8 text-center text-sm text-gray-400">
+        <Link href="/privacidade" className="hover:text-white transition">
+          Privacidade
+        </Link>
+      </footer>
     </div>
   );
 }
