@@ -60,5 +60,20 @@ export type Conta = {
   criado_em: string;
   admin: boolean;
   total_links: number;
+  total_cliques: number;
+  bloqueado_em: string | null;
 };
 export type ContasResponse = { total: number; contas: Conta[] };
+
+export type LinkAdmin = LinkData & { dono_email: string | null; ativo: boolean };
+export type LinksAdminResponse = { total: number; links: LinkAdmin[] };
+export type AcaoAdmin = { id: number; descricao: string; criado_em: string };
+export type ResumoAdmin = {
+  contas: number;
+  contas_novas_7_dias: number;
+  contas_bloqueadas: number;
+  links: number;
+  links_desativados: number;
+  cliques: number;
+  cliques_hoje: number;
+};
