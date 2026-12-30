@@ -38,3 +38,13 @@ export type DashboardResumo = {
 
 export type PontoEvolucao = { label: string; cliques: number };
 export type EvolucaoResponse = { periodo: string; total_cliques: number; pontos: PontoEvolucao[] };
+
+export type Conta = {
+  id: number;
+  nome: string;
+  email: string;
+  criado_em: string;
+  admin: boolean;
+  total_links: number;
+};
+export type ContasResponse = { total: number; contas: Conta[] };

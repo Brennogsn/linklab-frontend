@@ -3,8 +3,9 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Link2, LayoutDashboard, QrCode, BarChart3, Globe, Settings, X } from "lucide-react";
+import { Link2, LayoutDashboard, QrCode, BarChart3, Globe, Settings, UserCog, X } from "lucide-react";
 import BotaoNovoLink from "@/components/BotaoNovoLink";
+import { useAuth } from "@/contexts/AuthContext";
 
 const ITENS_ATIVOS = [
   { label: "Dashboard", icon: LayoutDashboard, href: "/dashboard" },
@@ -14,6 +15,9 @@ const ITENS_ATIVOS = [
   { label: "Configurações", icon: Settings, href: "/dashboard/configuracoes" },
 ];
 
+// Só aparecem para o administrador; a API também confere
+const ITENS_ADMIN = [{ label: "Contas", icon: UserCog, href: "/dashboard/contas" }];
+
 type SidebarProps = {
   /** No celular o menu é uma gaveta lateral; no computador fica sempre visível. */
   aberta: boolean;
@@ -22,6 +26,8 @@ type SidebarProps = {
 
 export default function Sidebar({ aberta, aoFechar }: SidebarProps) {
   const pathname = usePathname();
+  const { usuario } = useAuth();
+  const itens = usuario?.admin ? [...ITENS_ATIVOS, ...ITENS_ADMIN] : ITENS_ATIVOS;
 
   useEffect(() => {
     if (!aberta) return;
@@ -62,7 +68,7 @@ export default function Sidebar({ aberta, aoFechar }: SidebarProps) {
           className="flex px-3 py-2.5 md:py-2 rounded-lg mb-3"
         />
 
-        {ITENS_ATIVOS.map(({ label, icon: Icon, href }) => {
+        {itens.map(({ label, icon: Icon, href }) => {
           const ativo = pathname === href;
           return (
             <Link
