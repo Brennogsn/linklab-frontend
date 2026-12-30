@@ -23,8 +23,16 @@ async function lerModelo(): Promise<string | undefined> {
   }
 }
 
+let registroEmAndamento: Promise<void> = Promise.resolve();
+
 /** Avisa a API que este aparelho abriu o site. O código é aleatório e fica salvo no navegador. */
-export async function registrarVisita() {
+export function registrarVisita() {
+  const registro = enviarVisita();
+  registroEmAndamento = registro.catch(() => {});
+  return registro;
+}
+
+async function enviarVisita() {
   if (naoContar()) return;
   let codigo = lerCodigoAparelho();
   if (!codigo) {
@@ -45,6 +53,8 @@ export async function registrarVisita() {
 /** Para de registrar este navegador e apaga o que já foi guardado dele. */
 export async function pararDeContar() {
   gravarStorage("localStorage", CHAVE_NAO_CONTAR, "1");
+  // Um registro que ainda está a caminho chegaria depois do apagar e recriaria o histórico
+  await registroEmAndamento;
   const codigo = lerCodigoAparelho();
   if (!codigo) return;
   await apiFetch(`/visitas/${codigo}`, { method: "DELETE", auth: false });
