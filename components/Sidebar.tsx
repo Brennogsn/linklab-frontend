@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Link2, LayoutDashboard, QrCode, BarChart3, Globe, Settings, Users, X } from "lucide-react";
+import { Link2, LayoutDashboard, QrCode, BarChart3, Globe, Settings, UserCog, Users, X } from "lucide-react";
 import BotaoNovoLink from "@/components/BotaoNovoLink";
 import { useAuth } from "@/contexts/AuthContext";
 
@@ -15,8 +15,11 @@ const ITENS_ATIVOS = [
   { label: "Configurações", icon: Settings, href: "/dashboard/configuracoes" },
 ];
 
-// Só aparece para o dono do site; a API também confere
-const ITEM_ADMIN = { label: "Visitantes", icon: Users, href: "/dashboard/visitantes" };
+// Só aparecem para o administrador; a API também confere
+const ITENS_ADMIN = [
+  { label: "Visitantes", icon: Users, href: "/dashboard/visitantes" },
+  { label: "Contas", icon: UserCog, href: "/dashboard/contas" },
+];
 
 type SidebarProps = {
   /** No celular o menu é uma gaveta lateral; no computador fica sempre visível. */
@@ -27,7 +30,7 @@ type SidebarProps = {
 export default function Sidebar({ aberta, aoFechar }: SidebarProps) {
   const pathname = usePathname();
   const { usuario } = useAuth();
-  const itens = usuario?.admin ? [...ITENS_ATIVOS, ITEM_ADMIN] : ITENS_ATIVOS;
+  const itens = usuario?.admin ? [...ITENS_ATIVOS, ...ITENS_ADMIN] : ITENS_ATIVOS;
 
   useEffect(() => {
     if (!aberta) return;

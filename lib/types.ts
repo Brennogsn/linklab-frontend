@@ -52,3 +52,13 @@ export type Aparelho = {
   visitas: Visita[];
 };
 export type Visitantes = { total_aparelhos: number; voltaram: number; aparelhos: Aparelho[] };
+
+export type Conta = {
+  id: number;
+  nome: string;
+  email: string;
+  criado_em: string;
+  admin: boolean;
+  total_links: number;
+};
+export type ContasResponse = { total: number; contas: Conta[] };
