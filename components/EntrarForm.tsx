@@ -141,7 +141,7 @@ export default function EntrarForm({ abaInicial }: { abaInicial: Aba }) {
 
           {aba === "entrar" ? (
             <form onSubmit={handleLogin} className="flex flex-col gap-4">
-              <Campo id="emailLogin" rotulo="E-mail" autoComplete="email" type="email" value={emailLogin} aoMudar={setEmailLogin} />
+              <Campo id="emailLogin" rotulo="E-mail" autoComplete="username" type="text" inputMode="email" autoCapitalize="none" value={emailLogin} aoMudar={setEmailLogin} />
               <Campo id="senhaLogin" rotulo="Senha" autoComplete="current-password" type="password" value={senhaLogin} aoMudar={setSenhaLogin} />
               <button
                 type="submit"
